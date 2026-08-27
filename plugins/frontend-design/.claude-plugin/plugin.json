@@ -1,0 +1,5 @@
+{
+  "name": "frontend-design",
+  "description": "Ellis AI Studio's frontend design system — token rules, layout primitives, composition and motion conventions for building UI in this repo.",
+  "version": "0.1.0"
+}
