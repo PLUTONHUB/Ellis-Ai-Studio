@@ -370,7 +370,7 @@ body{margin:0;background:var(--wall);color:var(--wall-ink);font-family:var(--san
   four Opportunity Card states. Every frame renders the <b>locked HookLab tokens</b> —
   Signal Blue for evidence, Ember for hypothesis, warm near-black ground, Instrument Sans for
   human language and JetBrains Mono for everything the machine owns.</p>
-  <div class="notice"><b>SAMPLE UI CONTENT.</b><br>
+  <div class="notice"><b>SAMPLE UI CONTENT · FOUNDER DECISIONS LOCKED 2026-09-01.</b><br>
   Scores, counts, titles, hypotheses, hook text, script copy, source names and dates are
   placeholders sized to realistic lengths so wrapping, density and truncation can be judged.
   None of it is server data. This sheet specifies how known server-owned fields render — it
@@ -979,18 +979,24 @@ body{margin:0;background:var(--wall);color:var(--wall-ink);font-family:var(--san
           <span class="vcol" style="justify-content:center"><span class="lblxs muted">HOOKLAB</span></span></div>
       </div>
       <div class="lbl" style="margin-bottom:20px">BUILDING THIS POST</div>
-      <div class="phase done lbl"><span class="sq"></span>ANALYZING EVIDENCE</div>
-      <div class="phase now lbl"><span class="sq" style="border:0;background:transparent"></span>BUILDING HOOKS</div>
+      <div class="phase now lbl"><span class="sq" style="border:0;background:transparent"></span>BUILDING</div>
       <div class="scan" style="margin:2px 0 8px 16px"></div>
-      <div class="phase lbl"><span class="sq"></span>WRITING SCRIPT</div>
-      <div class="phase lbl"><span class="sq"></span>PLANNING SHOTS</div>
       <div class="lblxs muted" style="margin-top:24px">STILL WORKING</div>
+      <div style="margin-top:40px;padding-top:16px;border-top:1px solid var(--hl-border-subtle)">
+        <div class="lblxs muted" style="margin-bottom:12px">ONLY IF THE SERVER ALREADY STREAMS PHASES</div>
+        <div class="phase done lbl" style="opacity:.55"><span class="sq"></span>ANALYZING EVIDENCE</div>
+        <div class="phase now lbl" style="opacity:.55"><span class="sq" style="border:0;background:transparent"></span>BUILDING HOOKS</div>
+        <div class="phase lbl" style="opacity:.55"><span class="sq"></span>WRITING SCRIPT</div>
+        <div class="phase lbl" style="opacity:.55"><span class="sq"></span>PLANNING SHOTS</div>
+      </div>
     </div>
   </div></div>
-  <p class="note"><b>The phase is a fact the system knows; a percentage is not.</b> Filled vs
-  hollow squares carry state without colour, and the scan — a 24px segment travelling a
-  hairline — reads as reading, not as a sparkle. Under reduced motion the segment simply
-  stops; no information is lost, because every phase is stated in text.</p>
+  <p class="note"><b>One row, one true claim.</b> Founder decision Q5: no streaming gets added
+  for design's sake, so the single <code>BUILDING</code> state ships unless the endpoint
+  already emits real phase events — the greyed block below the rule is that second case, not
+  the default. A phase list driven by a timer would be the one place this UI asserts
+  something it doesn't know. The scan reads as reading, not as a sparkle; under reduced
+  motion it stops, and nothing is lost because the status is stated in text.</p>
 </figure>
 
 <!-- ============ 11 FAILURE ============ -->
@@ -1257,6 +1263,7 @@ body{margin:0;background:var(--wall);color:var(--wall-ink);font-family:var(--san
   color:var(--wall-faint);display:flex;gap:16px;flex-wrap:wrap">
   <span>HookLab · HL-014</span><span>·</span><span>Design authority handoff</span>
   <span>·</span><span>Sample UI content — not server data</span>
+  <span>·</span><span>Founder decisions Q1–Q10 locked</span>
   <span>·</span><span>Full spec: HOOKLAB_HL014_DESIGN_HANDOFF.md</span>
 </footer>
 

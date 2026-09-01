@@ -15,7 +15,9 @@ product semantics.
 
 | Rule | Meaning for implementation |
 | --- | --- |
-| No invented server data | Every value shown in mocks is **SAMPLE UI CONTENT**. Field names used here refer to states already defined by the backend (`SCORE_ELIGIBLE`, `EXPERIMENT_ONLY`, `INSUFFICIENT_EVIDENCE`, `EARLY`/`GROWING`/`HIGH`). Anything speculative is tagged **CONDITIONAL** and must be gated on the server actually sending it. |
+| No invented server data | Every value shown in mocks is **SAMPLE UI CONTENT**. Field names used here refer to states already defined by the backend (`SCORE_ELIGIBLE`, `EXPERIMENT_ONLY`, `INSUFFICIENT_EVIDENCE`, `EARLY`/`GROWING`/`HIGH`). |
+| Founder decisions are locked | §17 records ten decisions taken on 2026-09-01. They are settled, not open questions. Do not reopen them during implementation. |
+| **SERVER-GATED** means render-only-if-sent | Four presentation elements render **only when the authoritative server read model supplies them**: per-dimension score contributions, per-segment script durations, shot timings, and the production estimate. When absent, the element and its separator are omitted — never a dash, a zero, an inferred value, or a bar with an invented fill. |
 | No new semantics | Score, confidence, evidence, citations, experiments and TikTok capabilities keep their existing definitions. This spec only assigns them pixels. |
 | Score ≠ Confidence | They never merge into one glyph, one number, one bar, or one colour. See §5.3. |
 | No fabricated certainty | No fake score, no fake confidence, no fake percentage, no fake progress bar, no "Best" label. |
@@ -432,10 +434,14 @@ Bottom group   MISSING EVIDENCE — always last, always present when non-empty
 Each source row: 64px, name `--t-body-s` (2-line clamp), publisher + date line
 `--t-label-xs` muted, chevron right. Tapping opens Citation Detail (§10).
 
-**CONDITIONAL** — if and only if the server supports per-source inclusion, each row gains
-a trailing 44 × 44 toggle with mono `ON` / `OFF` and a filled/hollow 12px square. If the
-server does not support exclusion, this screen is read-only and must not render a control
-that implies otherwise. **Codex: confirm before building the toggle.**
+**Evidence review is read-only in P0** (founder decision, §17 Q8). Rows open Citation
+Detail; nothing on this screen mutates the evidence base.
+
+A trailing 44 × 44 toggle with mono `ON` / `OFF` and a filled/hollow 12px square is
+specified **only** for the case where the authoritative backend *already* exposes persisted
+per-source inclusion. **Client-only source toggles are prohibited** — a control that appears
+to exclude a source but does not persist would misrepresent what HookLab scored against.
+If in doubt, ship read-only.
 
 ---
 
@@ -661,9 +667,11 @@ by a `·` in `--hl-text-muted`.
    optional 40 × 3px **source ledger bar**: segments proportional to source-class counts,
    1px gaps, colours per §9.3. The bar is supplementary only — the count text always
    carries the information. **Ship v1 without the bar if it costs time.**
-3. **Production estimate** — `~25 MIN` in `--t-label`, `--hl-text-muted`. Renders only when
-   the server provides it; **no default, no estimate invented client-side.** If absent, the
-   item and its separator are omitted, not replaced with `—`.
+3. **Production estimate** — `~25 MIN` in `--t-label`, `--hl-text-muted`. **SERVER-GATED and
+   optional** (founder decision, §17 Q10): renders only when `estimatedProductionMinutes` is
+   present. When it is absent the item **and its leading separator** are removed from the
+   meta row entirely — never a dash, never a zero, never a client-inferred estimate, never a
+   placeholder. The row simply has one fewer item.
 
 **CTA**
 
@@ -699,10 +707,20 @@ EARLY = 1 filled · GROWING = 2 · HIGH = 3
 The word is always rendered — the segments alone are never the only signal, satisfying the
 non-colour-only requirement. `aria-label="Confidence: growing, 2 of 3"`.
 
-For `EXPERIMENT_ONLY` and `INSUFFICIENT_EVIDENCE` there is no confidence value:
-render `CONFIDENCE  NOT AVAILABLE` in `--t-label`, `--hl-text-muted`, with all three
-segments empty and outlined `1px dashed var(--hl-border-strong)`. **Never `EARLY` as a
-stand-in for absent.**
+**The confidence enumeration is locked** (founder decision, §17 Q9). `EARLY`, `GROWING` and
+`HIGH` are the only confidence labels in P0. Do not add, rename, abbreviate or derive a
+fourth value.
+
+**Absent confidence is genuinely absent, and is never coerced into `EARLY`.** Where the
+server supplies no confidence — `EXPERIMENT_ONLY`, `INSUFFICIENT_EVIDENCE`, or any other
+case — render `CONFIDENCE  NOT AVAILABLE` (or the server-owned presentation value for
+absence, if one is supplied) in `--t-label`, `--hl-text-muted`, with all three segments empty
+and outlined `1px dashed var(--hl-border-strong)`.
+
+Rendering `EARLY` for unknown would be the single most damaging misstatement this UI could
+make: it would claim weak evidence exists where none does, in the exact component the
+product's credibility rests on. Treat a null confidence reaching the `EARLY` branch as a
+bug, not a fallback.
 
 ### 8.5 The four variants
 
@@ -728,8 +746,8 @@ stand-in for absent.**
 - Bracket: **dashed**, Ember.
 - Verdict slot: eyebrow `EXPERIMENT`, and where the numeral would be, the word
   `TEST` in `--t-score-m` mono, `--hl-ember`. **Not a number. Not a dash. Not blank.**
-  (Alternative if the founder prefers no word in the numeral position: an 18px dashed
-  square glyph. Flagged in §17.)
+  Locked by founder decision (§17 Q2): the word `TEST` in Ember mono, no glyph substitute,
+  and nothing score-like in that slot.
 - Title, topic/format unchanged.
 - Why-Now eyebrow changes to `HYPOTHESIS`; body is the hypothesis text.
 - Meta: `CONFIDENCE NOT AVAILABLE · 1 SOURCE · ~20 MIN`.
@@ -942,7 +960,7 @@ WHY NOW           3–4 sentences of plain prose
 ─────────────────────────────────────────────────────────
 Why this?  ›      56px row · 4 SOURCES · 3 CLASSES
 ─────────────────────────────────────────────────────────
-SCORE DIMENSIONS  CONDITIONAL — only if the server exposes
+SCORE DIMENSIONS  SERVER-GATED — only if the server exposes
                   per-dimension contributions
 ─────────────────────────────────────────────────────────
 (sticky)          [ Build This Post ]
@@ -956,11 +974,13 @@ SCORE DIMENSIONS  CONDITIONAL — only if the server exposes
 | Why Now | `--t-body` (15/22), `--hl-text-secondary`, eyebrow `WHY NOW` in `--t-label-xs`. Full text, no clamp. Measure caps at 62ch on desktop. |
 | Why this? row | 56px, full-bleed hairline top and bottom, label `Why this?` in `--t-title-s`, right side `4 SOURCES · 3 CLASSES` in `--t-label` muted + 12px chevron. Whole row is the tap target. |
 
-**Score dimensions — CONDITIONAL.** Render only if the server sends per-dimension values.
+**Score dimensions — SERVER-GATED** (founder rule, §17 Q3). Numeric or component
+contributions render **only if the authoritative server read model exposes them**.
 Row: 40px, `--t-label` dimension name left (fixed 132px column), a `flex: 1` track
 (2px, `--hl-border-strong`) with a `--hl-signal` fill, and `--t-metric` value right.
-If the server sends dimensions but no numeric contribution, render the name and a mono
-state word only — **never a bar with an invented fill.**
+If the server sends dimension names but no contribution values, render the names plus the
+server-owned state words only — **never a bar fill, a percentage, or a contribution amount
+the client derived.** If it sends no dimensions at all, the block does not render.
 
 ### 11.2 Sticky action bar
 
@@ -1116,9 +1136,13 @@ list on the script. They are not decoration.
 `Next: Script ›` → `Next: Shot list ›` → `Copy all`. Buttons sized to content, 44px, with
 `gap: 12px` and `justify-content: space-between`.
 
-**Not a giant editor.** Content renders as read/record-ready blocks. Each block carries a
-32 × 32 copy icon button (44px hit area) at its top-right. Tapping a block's text opens
-inline edit **only if editing is in scope** — see §17 Q4.
+**Not a giant editor — and not an editor at all in P0.** Hooks, Script and Shot List are
+**read-only** (founder decision, §17 Q4). Content renders as read/record-ready blocks, each
+carrying a 32 × 32 copy icon button (44px hit area) at its top-right where copying the block
+is useful. Block text is not focusable, carries no caret, no `contenteditable`, and no
+affordance suggesting it can be changed. Inline editing is deferred to v1.1 and needs its
+own product and design spec. The user's levers in P0 are **selecting** a hook, **copying**,
+and **regenerating** a step.
 
 ### 12.2 Hooks
 
@@ -1166,8 +1190,9 @@ the segment's nature:
 Blocks: `padding-left: 12px`, 20px gap between segments. 16/26 line-height on the body is
 deliberately generous — this text gets read off a phone while filming.
 
-**CONDITIONAL:** per-segment duration (`0:07`) renders right-aligned in the eyebrow row in
+**SERVER-GATED:** per-segment duration (`0:07`) renders right-aligned in the eyebrow row in
 `--t-metric`, **only if the server provides it.** Do not compute a read-time client-side.
+When absent, the eyebrow row carries the role label alone.
 
 **"Supported by 2 sources" — the subtle interaction**
 
@@ -1207,16 +1232,18 @@ Operational. Each shot is a step someone executes with a phone in one hand.
 | Index column | fixed `32px`, numeral `--t-metric` at 20/20, `--hl-text-primary`, top-aligned, zero-padded (`01`) |
 | The spine | a `1px` vertical rule in `--hl-border-subtle` at `x = 15.5px`, running from the bottom of one index numeral to the top of the next. It is what makes the list read as a sequence rather than a stack. Does **not** extend above the first or below the last numeral. |
 | Shot type | `--t-label`, `--hl-text-primary`. Server enumeration. |
-| Timing | `--t-metric`, `--hl-text-muted`, right-aligned. **CONDITIONAL** — only if server-provided. |
+| Timing | `--t-metric`, `--hl-text-muted`, right-aligned. **SERVER-GATED** — only if server-provided; omitted entirely when absent. |
 | Action line | `--t-body` (15/22), `--hl-text-primary` — the instruction |
 | Sub-rows | `--t-label-xs` label in a fixed `76px` column + `--t-body-s` value. `VOICEOVER` values in sans and quoted; `ON-SCREEN` values in mono (literal overlay copy), matching §12.3. |
 | Separator | 1px `--hl-border-subtle` between shots, 16px above and below |
 | Padding | `16px 16px 16px 0`, left inset comes from the 32px index column |
 
-**CONDITIONAL — shot check-off.** A trailing 44 × 44 checkbox (20px square,
-`--radius-xs`) per shot; checked dims the index numeral to muted and strikes through the
-action line. This is **local UI state only** unless the server persists it. Ship without it
-if persistence is not available, rather than building a checkbox that forgets — see §17 Q6.
+**Shot check-off — omitted in P0 unless the server persists it** (founder decision,
+§17 Q6). If and only if check-off state is persisted server-side, each shot gains a trailing
+44 × 44 checkbox (20px square, `--radius-xs`); checked dims the index numeral to muted and
+strikes through the action line. **A client-only checkbox is prohibited** — one that forgets
+on reload is worse than none, because a creator mid-shoot would trust it. Absent
+persistence, the shot list renders without any checkbox column and the layout closes up.
 
 ### 12.5 Build versions and regeneration
 
@@ -1249,7 +1276,9 @@ omitted. Selecting an older version shows `Restore V1` as the sheet's primary ac
 from the version sheet. Regenerating hooks does **not** auto-regenerate the script; if the
 selected hook no longer exists in the new set, the script step returns to pending and the
 step header shows it as pending rather than complete. **A visual diff between versions is
-out of scope for P0** (§17 Q7).
+deferred beyond P0** (founder decision, §17 Q7) — do not build a diff interface. The version
+list plus restore is the whole surface, and existing immutable build/version semantics are
+preserved unchanged.
 
 ---
 
@@ -1312,11 +1341,35 @@ so removing all animation loses zero information. That is the test.
 
 Full-screen within the build shell, replacing content while the step header stays visible.
 
+**Founder decision (§17 Q5): do not add phase streaming to the backend for the sake of this
+screen.** Which of the two treatments below ships is decided entirely by what the existing
+build endpoint already exposes.
+
+#### 13.5a Default — the single truthful state
+
+This is the P0 treatment unless real phase events already exist.
+
 ```
         ┌──
         │            ← bracket assembly, 900ms, once, then holds solid
         └──
 
+BUILDING THIS POST
+
+BUILDING
+━━━━━━━━━━━━━━━━━━━━━━   ← the scan
+```
+
+- One row, `--t-label`, `--hl-text-primary`, reading `BUILDING`, with the scan track
+  directly beneath it. No phase list, no squares, no step enumeration.
+- The screen states exactly one thing, and it is true: work is in progress. That is the
+  entire claim. **Never simulate the four-phase sequence on a timer, an interval, or an
+  animation keyframe** — a phase list the server is not driving is fabricated status, and it
+  would be the one place in this product where the UI asserts something it does not know.
+
+#### 13.5b Only if the server already streams phases
+
+```
 BUILDING THIS POST
 
 ▪  ANALYZING EVIDENCE
@@ -1330,18 +1383,21 @@ BUILDING THIS POST
   Active = `--hl-text-primary` + the scan track directly beneath. Pending =
   `--hl-text-muted` + 6px hollow square. Non-colour-only: the square's fill and the text
   weight both change.
+- Phase labels are **server-owned strings**, rendered as sent. The four shown above are
+  sample UI content, not a client-side list to map onto events.
+- Every row's state must trace to a received event. A phase never advances on a timeout.
+
+#### Common to both
+
 - **Bracket assembly**: the top return draws (0–300ms), the vertical stroke draws
   (300–700ms), the bottom return draws (700–900ms), via `stroke-dasharray`/`dashoffset` on
   an SVG path. Runs **once**, on entry, then holds. This is the only decorative use of the
   Bracket in the product and it is justified because the screen is literally about a
   judgement being formed. Disabled under reduced motion.
-- Phase state must come from **real server events**. If the server does not stream phases,
-  render a single row `BUILDING` with the scan beneath it and no phase list. **Do not fake
-  the four-phase sequence on a timer** — see §17 Q5.
-- After 20s with no phase change, append a `--t-label-xs` muted line: `STILL WORKING`.
+- After 20s with no state change, append a `--t-label-xs` muted line: `STILL WORKING`.
   No percentage, no ETA, no apology.
-- `aria-live="polite"` on the phase list; each phase change announces once
-  (`"Building hooks"`). `role="status"` on the container.
+- `aria-live="polite"` on the status container, `role="status"`. In 13.5a it announces once
+  on entry; in 13.5b each phase change announces once (`"Building hooks"`).
 
 ### 13.6 Error block — the shared component
 
@@ -1472,26 +1528,64 @@ opportunities on a laptop. Nothing is centred in a 1440px void.
 
 ---
 
-## 17. Known design questions — founder / backend input needed
+## 17. Founder decisions — RESOLVED and LOCKED
 
-| # | Question | Why it matters | Design's recommendation |
+All ten questions raised in the original handoff were answered by the founder on
+**2026-09-01**. They are settled. Implement to them; do not reopen them mid-build, and do
+not reinterpret them if a later screen makes one inconvenient.
+
+Three of the ten (Q3, Q6, Q8) resolved to **server-gated rules** rather than fixed layouts —
+what renders depends on what the authoritative read model already exposes. In every one of
+those three, the fallback is to render *less*, never to synthesise a value.
+
+| # | Decision | What it means in the UI | Spec |
 | --- | --- | --- | --- |
-| **Q1** | Should the Opportunity Card CTA go straight to **Build This Post**, skipping the detail? | Changes the primary path of the whole product. Current spec routes card → detail → build. | Keep card → detail. The detail is where Why-Now and evidence live, and building without reading them undercuts the product's premise. |
-| **Q2** | For `EXPERIMENT_ONLY`, is the word `TEST` acceptable in the numeral position, or should it be a glyph? | It occupies the score's slot, and anything there risks reading as a score. | `TEST` in Ember mono — it is unmistakably not a number. Alternative on request: an 18px dashed square. **Needs founder call.** |
-| **Q3** | Does the server expose **per-dimension score contributions**? | §11.1 renders them if so; §11.4 needs the dimension list regardless, for `BLOCKED DIMENSIONS`. | If contributions are not exposed, render names + state words only. Never a bar with an invented fill. |
-| **Q4** | Is **editing** generated hooks/script/shots in P0 scope? | Determines whether Build blocks are read-only cards or inline-editable. Large scope difference. | Read-only + copy for P0. Editing is a v1.1 flow that needs its own spec. |
-| **Q5** | Does the build endpoint **stream phase events** (`analyzing evidence` → `building hooks` → …)? | §13.5 shows four real phases. Without events, showing them is fabrication. | If no streaming, ship the single `BUILDING` row + scan. **Do not simulate phases on a timer.** |
-| **Q6** | Does the server **persist shot check-off state**? | A checkbox that forgets on reload is worse than no checkbox. | Ship without it if not persisted. |
-| **Q7** | Is a **version diff** view wanted for regenerated builds? | Out of P0 scope as specified. | Defer. Version list + restore is sufficient for P0. |
-| **Q8** | Does the server support **per-source inclusion/exclusion** on Evidence review? | §6.3 gates a toggle on this. | Read-only until confirmed. |
-| **Q9** | Confirm `EARLY` / `GROWING` / `HIGH` are the **only** confidence values, and that absent confidence is genuinely absent (not `EARLY`). | §8.4 renders `NOT AVAILABLE` for absent. If the server sends `EARLY` for unknown, the UI would be misleading. | Needs explicit backend confirmation. |
-| **Q10** | Is the **production estimate** always present, or optional? | §8.3 omits the item entirely when absent rather than showing `—`. | Confirm optionality. |
+| **Q1** | **Card → Detail → Build.** The Detail is not skippable in P0. | Card CTA opens the Opportunity Detail. `Build This Post` lives only on the Detail's sticky action bar. No shortcut from the list. | §8.3, §11.2 |
+| **Q2** | **`TEST` in the verdict slot, Ember mono.** No glyph substitute, nothing score-like. | `EXPERIMENT_ONLY` renders eyebrow `EXPERIMENT` and the word `TEST` where a numeral would sit. Never a number, dash, blank or symbol. | §8.5 C, §11.3 |
+| **Q3** | **Dimension contributions are server-gated.** | Numeric or component contributions render only if the authoritative read model exposes them. Otherwise: dimension names plus server-owned state words, no track fill. Never an invented bar fill, percentage or contribution amount. | §11.1, §11.4 |
+| **Q4** | **Editing is not P0.** | Hooks, Script and Shot List are read-only with Copy affordances. No caret, no `contenteditable`, no edit affordance. Inline editing is v1.1 and needs its own spec. | §12.1 |
+| **Q5** | **No streaming added for design's sake.** | If the build endpoint does not already emit real phase events, ship one truthful `BUILDING` state with the scan. Never simulate phases on a timer. | §13.5a / §13.5b |
+| **Q6** | **Shot check-off only if persisted.** | If the server does not persist check-off state, omit checkboxes entirely in P0 and close up the layout. No client-only checkbox. | §12.4 |
+| **Q7** | **Version diff deferred beyond P0.** | Version list plus restore is the entire surface. Existing immutable build/version semantics preserved unchanged. Do not build a diff interface. | §12.5 |
+| **Q8** | **Evidence review read-only.** | Unless the backend already exposes persisted inclusion/exclusion, the screen only reads. No client-only source toggles. | §6.3 |
+| **Q9** | **`EARLY` / `GROWING` / `HIGH` are the only confidence values.** Absent confidence is genuinely absent. | Never coerce missing or unknown confidence into `EARLY`. Render `NOT AVAILABLE`, or the server-owned presentation value for absence. | §8.4 |
+| **Q10** | **Production estimate is optional.** | When `estimatedProductionMinutes` is absent, omit the row/item and its separator entirely. No dash, no zero, no inferred estimate. | §8.3, §11.1 |
 
----
+### 17.1 The through-line
+
+Seven of the ten decisions say the same thing in different places: **when the server does not
+supply something, the UI shows less rather than inventing more.** An omitted row, an absent
+numeral, a single honest status line and a read-only screen are all acceptable outcomes. A
+dash standing in for a number, a bar with a guessed fill, a timer pretending to be progress,
+a checkbox that forgets, and `EARLY` standing in for unknown are not.
+
+That is the same principle the Bracket encodes geometrically — solid where evidence closes
+the frame, open where it does not. If an implementation question arises that this section
+does not cover, resolve it that way.
+
+### 17.2 Remaining unknowns — resolvable by reading the backend, not by asking
+
+These are not open design questions. Codex should determine each by inspecting the
+authoritative read model and then follow the rule already written above.
+
+| Unknown | Rule if present | Rule if absent |
+| --- | --- | --- |
+| Per-dimension contributions | Render tracks with real values (§11.1) | Names + state words only |
+| Build phase events | §13.5b phase list, labels rendered as sent | §13.5a single `BUILDING` row |
+| Shot check-off persistence | Checkbox column (§12.4) | No checkbox column |
+| Per-source inclusion persistence | Row toggles (§6.3) | Read-only rows |
+| `estimatedProductionMinutes` | `~25 MIN` item in the meta row | Item and separator omitted |
+| Per-segment script durations | `0:07` in the eyebrow row | Role label alone |
+| Shot timings | `0:00–0:06` right-aligned | Omitted |
+| Server-owned absence label for confidence | Render the server's value | `NOT AVAILABLE` |
 
 ## 18. Codex implementation checklist
 
 Build in this order. Each group is shippable and testable on its own.
+
+**Groups 1–3 are cleared to start now** — tokens, the Bracket and the Opportunity Card
+depend on no unresolved decision. Groups 4–9 carry the founder decisions of §17; the
+server-gated items in §17.2 are settled by reading the read model, not by asking.
 
 **Group 1 — foundations**
 - [ ] Token layer: colour (dark + light), type, space, radius, motion, per §3. One CSS custom-property set; components never reference a literal.
@@ -1514,7 +1608,9 @@ Build in this order. Each group is shippable and testable on its own.
 - [ ] `<ConfidenceIndicator />` with the word always rendered and the `NOT AVAILABLE` variant.
 - [ ] Score and confidence physically separated; no shared container, no shared colour.
 - [ ] Optional source-ledger bar behind a flag (ship v1 without it).
-- [ ] Production estimate omitted entirely when absent — no placeholder.
+- [ ] Production estimate omitted entirely when absent, separator included (§17 Q10).
+- [ ] `EXPERIMENT_ONLY` renders `TEST` in Ember mono in the verdict slot (§17 Q2).
+- [ ] Null confidence can never reach the `EARLY` branch (§17 Q9) — assert it in code.
 
 **Group 4 — Today**
 - [ ] Section rules with mono labels, dashed rule for `WORTH TESTING`.
@@ -1535,19 +1631,20 @@ Build in this order. Each group is shippable and testable on its own.
 - [ ] Source-class group component with locked order and rule-style markers (§9.2, §9.3).
 - [ ] Citation bottom sheet with the frozen snapshot well.
 - [ ] **Assert:** no refresh control, no relative timestamps, no live indicator anywhere in citation UI.
-- [ ] Reuse the same group component on Evidence review.
+- [ ] Reuse the same group component on Evidence review, **read-only** (§17 Q8).
 
 **Group 7 — Build**
 - [ ] Build shell: step header as a tablist, sticky footer, tabs hidden.
+- [ ] All build content **read-only** — no caret, no `contenteditable`, no edit affordance (§17 Q4).
 - [ ] Hooks: three equal-weight variants, `Use` selection, **no ranking language**.
 - [ ] Script: role-coded segments, on-screen text in mono, `--t-script` 16/26.
 - [ ] `Supported by N sources` as a real `<button>` with dotted underline + mono token + sheet/popover.
-- [ ] Shot list: index column, spine rule, sub-rows, optional check-off behind persistence.
+- [ ] Shot list: index column, spine rule, sub-rows. Check-off column **only if the server persists it**, otherwise omitted (§17 Q6).
 - [ ] Version selector + version sheet + `REGENERATED` chips; per-step regeneration that preserves other steps.
 
 **Group 8 — loading and failure**
 - [ ] The scan (one at a time, ever).
-- [ ] Build loader driven by **real** phase events, with the single-row fallback.
+- [ ] Build loader: **§13.5a single `BUILDING` row is the default**; the §13.5b phase list only if the endpoint already emits real events (§17 Q5). No timer-driven phases.
 - [ ] Bracket assembly, once, reduced-motion disabled.
 - [ ] Five failure states per §13.7 — state 5 (`BLOCKED`) in **neutral** chrome.
 - [ ] Partial failure preserves completed steps.
@@ -1559,6 +1656,9 @@ Build in this order. Each group is shippable and testable on its own.
 - [ ] Both themes, real device, particular attention to the light-mode open bracket.
 - [ ] `prefers-reduced-motion: reduce` — confirm zero information loss.
 - [ ] Grep the built CSS for hard-coded hex values outside the token file: expect zero.
+- [ ] Walk §17.2 against the real read model and confirm each gated element renders its
+      *absent* form when the field is missing — the absent path is the one that ships wrong
+      most easily, because it only appears with sparse data.
 
 ---
 
