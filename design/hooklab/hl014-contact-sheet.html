@@ -1,0 +1,1270 @@
+<title>HookLab Bracket Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* ============================================================
+   HookLab HL-014 — visual contact sheet
+   The sheet chrome is a deliberate single-world "review wall".
+   The FRAMES carry HookLab's real locked tokens, dark and light.
+   All content is SAMPLE UI CONTENT.
+   ============================================================ */
+
+/* ---- sheet chrome (the wall) ---- */
+:root{
+  --wall:#17171A; --wall-2:#1E1E22; --wall-line:#2C2C31;
+  --wall-ink:#E8E6E1; --wall-dim:#8E8B85; --wall-faint:#5E5B57;
+  --wall-mark:#6BB8F2;
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --s:1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--wall-ink);font-family:var(--sans);
+     -webkit-font-smoothing:antialiased}
+.wrap{max-width:1560px;margin:0 auto;padding:56px 32px 96px}
+
+.masthead{border-bottom:1px solid var(--wall-line);padding-bottom:28px;margin-bottom:12px}
+.eyebrow-w{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--wall-dim);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.eyebrow-w .dot{color:var(--wall-faint)}
+.masthead h1{font-size:clamp(30px,4.4vw,52px);line-height:1.02;letter-spacing:-.03em;
+  font-weight:600;margin:18px 0 0;text-wrap:balance}
+.masthead h1 em{font-style:normal;color:var(--wall-dim)}
+.lede{margin:16px 0 0;max-width:64ch;font-size:15px;line-height:1.6;color:var(--wall-dim)}
+.lede b{color:var(--wall-ink);font-weight:500}
+
+.notice{margin:24px 0 0;padding:12px 14px;border:1px solid var(--wall-line);
+  border-left:2px solid var(--wall-mark);background:var(--wall-2);border-radius:6px;
+  font-family:var(--mono);font-size:11px;line-height:1.7;letter-spacing:.04em;color:var(--wall-dim)}
+.notice b{color:var(--wall-ink);font-weight:500;letter-spacing:.12em}
+
+.secthead{display:flex;align-items:baseline;gap:14px;margin:64px 0 22px;
+  border-bottom:1px solid var(--wall-line);padding-bottom:12px}
+.secthead .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--wall-faint)}
+.secthead h2{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:0}
+.secthead p{margin:0 0 0 auto;font-family:var(--mono);font-size:10px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--wall-faint)}
+
+.grid{display:flex;flex-wrap:wrap;gap:40px 34px}
+.plate{margin:0}
+.cap{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;padding-bottom:8px;
+  border-bottom:1px solid var(--wall-line);width:calc(390px * var(--s))}
+.cap .idx{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--wall-mark)}
+.cap .nm{font-size:13px;font-weight:600;letter-spacing:-.005em}
+.cap .meta{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--wall-faint);white-space:nowrap}
+.framewrap{width:calc(390px * var(--s));height:calc(844px * var(--s))}
+.note{width:calc(390px * var(--s));margin:10px 0 0;font-size:12px;line-height:1.55;
+  color:var(--wall-dim)}
+.note b{color:var(--wall-ink);font-weight:500}
+
+@media (max-width:900px){ :root{--s:.84} .wrap{padding:36px 18px 72px} }
+@media (max-width:460px){ :root{--s:.72} }
+
+/* ============================================================
+   HOOKLAB TOKENS — the real thing
+   ============================================================ */
+.hl{
+  --hl-bg:#0B0B09; --hl-surface-1:#131310; --hl-surface-2:#1A1A15; --hl-sunken:#0F0F0D;
+  --hl-border-subtle:#242420; --hl-border-strong:#35342E;
+  --hl-text-primary:#F5F2EA; --hl-text-secondary:#A8A296; --hl-text-muted:#8A8377;
+  --hl-signal:#6BB8F2; --hl-signal-stroke:#6BB8F2; --hl-signal-dim:rgba(107,184,242,.12);
+  --hl-ember:#F2A15A;  --hl-ember-stroke:#F2A15A;  --hl-ember-dim:rgba(242,161,90,.12);
+  --hl-fail:#D9584A;   --hl-fail-dim:rgba(217,88,74,.12);
+  --hl-btn-ink:#0B0B09;
+  --shadow:none;
+}
+.hl[data-theme="light"]{
+  --hl-bg:#FBFAF7; --hl-surface-1:#FFFFFF; --hl-surface-2:#F4F2EC; --hl-sunken:#F1EEE6;
+  --hl-border-subtle:#E5E1D8; --hl-border-strong:#CFC9BC;
+  --hl-text-primary:#0B0B09; --hl-text-secondary:#4A453D; --hl-text-muted:#6E675C;
+  --hl-signal:#1E6FA8; --hl-signal-stroke:#2E86C4; --hl-signal-dim:rgba(30,111,168,.09);
+  --hl-ember:#A85B18;  --hl-ember-stroke:#C77A2E;  --hl-ember-dim:rgba(168,91,24,.09);
+  --hl-fail:#A8341F;   --hl-fail-dim:rgba(168,52,31,.09);
+  --hl-btn-ink:#FFFFFF;
+  --shadow:0 1px 2px rgba(11,11,9,.04);
+}
+
+.frame{
+  width:390px;height:844px;overflow:hidden;position:relative;
+  background:var(--hl-bg);color:var(--hl-text-primary);
+  font-family:var(--sans);font-size:15px;line-height:1.46;
+  display:flex;flex-direction:column;
+  transform:scale(var(--s));transform-origin:top left;
+  border:1px solid var(--wall-line);border-radius:2px;
+}
+
+/* ---- type roles ---- */
+.hl .lbl   {font-family:var(--mono);font-size:11px;line-height:14px;font-weight:500;
+            letter-spacing:.12em;text-transform:uppercase}
+.hl .lblxs {font-family:var(--mono);font-size:10px;line-height:12px;font-weight:500;
+            letter-spacing:.14em;text-transform:uppercase}
+.hl .met   {font-family:var(--mono);font-size:13px;line-height:16px;font-weight:500;
+            font-variant-numeric:tabular-nums}
+.hl .muted {color:var(--hl-text-muted)}
+.hl .sec   {color:var(--hl-text-secondary)}
+
+/* ---- shell ---- */
+.hl .topbar{height:52px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;
+  background:var(--hl-surface-1);border-bottom:1px solid var(--hl-border-subtle)}
+.hl .topbar .ttl{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.01em}
+.hl .topbar .rt{margin-left:auto;color:var(--hl-text-muted)}
+.hl .chev{width:20px;height:20px;flex:none;color:var(--hl-text-primary)}
+.hl .body{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.hl .ctx{padding:7px 16px 9px;color:var(--hl-text-muted)}
+
+.hl .tabbar{height:56px;flex:none;display:flex;background:var(--hl-surface-1);
+  border-top:1px solid var(--hl-border-subtle)}
+.hl .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;color:var(--hl-text-muted);position:relative}
+.hl .tab .ic{width:20px;height:20px;position:relative}
+.hl .tab.on{color:var(--hl-text-primary)}
+.hl .tab.on .ic::before,.hl .tab.on .ic::after{content:"";position:absolute;width:6px;height:6px}
+.hl .tab.on .ic::before{top:-4px;left:-4px;border-top:1.5px solid currentColor;border-left:1.5px solid currentColor}
+.hl .tab.on .ic::after{bottom:-4px;right:-4px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor}
+
+.hl .actionbar{flex:none;padding:12px 16px 14px;background:var(--hl-surface-2);
+  border-top:1px solid var(--hl-border-subtle);display:flex;gap:12px;align-items:center}
+
+/* ---- buttons ---- */
+.hl .btn{height:48px;display:flex;align-items:center;justify-content:center;border-radius:6px;
+  font-size:15px;font-weight:600;letter-spacing:0;flex:1;border:1px solid transparent}
+.hl .btn.sm{height:44px;font-size:14px}
+.hl .btn-p{background:var(--hl-signal);color:var(--hl-btn-ink)}
+.hl .btn-o{border-color:var(--hl-signal);color:var(--hl-signal)}
+.hl .btn-n{border-color:var(--hl-border-strong);color:var(--hl-text-primary)}
+.hl .btn-e{border:1.5px dashed var(--hl-ember-stroke);color:var(--hl-ember)}
+.hl .btn-g{color:var(--hl-text-secondary);flex:none;padding:0 12px;font-weight:400;font-size:13px}
+
+/* ============================================================
+   THE BRACKET
+   ============================================================ */
+.hl .bk{width:10px;align-self:stretch;flex:none;margin-right:12px;border-radius:0}
+.hl .bk-solid{border-left:1.5px solid var(--hl-signal-stroke);
+              border-top:1.5px solid var(--hl-signal-stroke);
+              border-bottom:1.5px solid var(--hl-signal-stroke)}
+.hl .bk svg{display:block;width:10px;height:100%}
+
+/* ---- verdict slot ---- */
+.hl .verdict{width:76px;flex:none;display:flex;align-self:stretch}
+.hl .vcol{display:flex;flex-direction:column;justify-content:flex-start;gap:4px}
+.hl .score{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;color:var(--hl-text-primary)}
+.hl .score-l{font-size:40px;line-height:40px}
+.hl .score-m{font-size:28px;line-height:28px}
+.hl .score-xl{font-size:44px;line-height:44px}
+.hl .score-em{color:var(--hl-ember)}
+
+/* ---- confidence ---- */
+.hl .conf{display:flex;align-items:center;gap:8px}
+.hl .segs{display:flex;gap:3px}
+.hl .seg{width:8px;height:2px;background:var(--hl-border-strong)}
+.hl .seg.f{background:var(--hl-signal)}
+.hl .segs.na .seg{background:transparent;border:1px dashed var(--hl-border-strong);height:3px}
+
+/* ---- opportunity card ---- */
+.hl .card{background:var(--hl-surface-1);border:1px solid var(--hl-border-subtle);
+  border-radius:10px;padding:16px 16px 12px;box-shadow:var(--shadow);margin:0 16px}
+.hl .row{padding:16px 16px 14px;border-bottom:1px solid var(--hl-border-subtle)}
+.hl .cardtop{display:flex;align-items:stretch}
+.hl .ttlblk{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.hl .otitle{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.01em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hl .hair{height:1px;background:var(--hl-border-subtle);margin:12px 0}
+.hl .whynow .k{margin-bottom:6px}
+.hl .whynow p{margin:0;font-size:13px;line-height:19px;color:var(--hl-text-secondary);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hl .metarow{display:flex;align-items:center;gap:9px;height:20px;color:var(--hl-text-muted)}
+.hl .metarow .sep{color:var(--hl-border-strong)}
+.hl .cta-in{margin-left:auto;color:var(--hl-signal);display:flex;align-items:center;gap:5px}
+.hl .cta-in.em{color:var(--hl-ember)} .hl .cta-in.nt{color:var(--hl-text-secondary)}
+.hl .ledger{display:flex;gap:1px;width:40px;height:3px}
+.hl .ledger i{display:block;height:3px}
+
+/* ---- section rule ---- */
+.hl .srule{height:32px;display:flex;align-items:center;gap:12px;padding:0 16px;
+  color:var(--hl-text-muted)}
+.hl .srule .ln{flex:1;height:1px;background:var(--hl-border-subtle)}
+.hl .srule.test{color:var(--hl-ember)}
+.hl .srule.test .ln{height:0;border-top:1px dashed var(--hl-ember-stroke);opacity:.45}
+
+/* ---- generic rows ---- */
+.hl .listrow{display:flex;align-items:center;gap:12px;padding:0 16px;height:56px;
+  border-top:1px solid var(--hl-border-subtle);border-bottom:1px solid var(--hl-border-subtle)}
+.hl .listrow .t{font-size:15px;font-weight:600}
+.hl .listrow .r{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--hl-text-muted)}
+
+/* ---- why this ---- */
+.hl .claim{padding:16px;border-bottom:1px solid var(--hl-border-subtle)}
+.hl .claim p{margin:0 0 10px;font-size:15px;line-height:22px}
+.hl .toks{display:flex;gap:6px;flex-wrap:wrap}
+.hl .tok{height:24px;display:flex;align-items:center;padding:0 6px;border-radius:4px;
+  border:1px solid var(--hl-border-subtle);color:var(--hl-text-secondary)}
+.hl .tok.inf{border-style:dashed;color:var(--hl-text-muted)}
+.hl .grphead{height:32px;display:flex;align-items:center;gap:10px;padding:0 16px;
+  color:var(--hl-text-muted)}
+.hl .mk{width:2px;height:14px;flex:none;background:var(--hl-text-secondary)}
+.hl .mk.sig{background:var(--hl-signal)} .hl .mk.sig60{background:var(--hl-signal);opacity:.6}
+.hl .mk.em{width:0;border-left:2px dashed var(--hl-ember-stroke)}
+.hl .mk.inf{width:0;border-left:2px dashed var(--hl-text-muted)}
+.hl .mk.miss{width:0;border-left:2px dotted var(--hl-border-strong)}
+.hl .grphead .c{margin-left:auto}
+.hl .srow{padding:11px 16px;border-bottom:1px solid var(--hl-border-subtle);display:flex;
+  align-items:center;gap:12px}
+.hl .srow .nm{font-size:13px;line-height:19px;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+.hl .srow .mt{margin-top:3px;color:var(--hl-text-muted)}
+
+/* ---- citation sheet ---- */
+.hl .scrim{position:absolute;inset:0;background:rgba(11,11,9,.6)}
+.hl[data-theme="light"] .scrim{background:rgba(11,11,9,.32)}
+.hl .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--hl-surface-2);
+  border-radius:16px 16px 0 0;border-top:1px solid var(--hl-border-subtle);
+  padding:12px 16px 16px;display:flex;flex-direction:column;gap:14px}
+.hl .handle{width:32px;height:4px;border-radius:2px;background:var(--hl-border-strong);
+  margin:0 auto 6px}
+.hl .snapshot{background:var(--hl-sunken);border:1px solid var(--hl-border-subtle);
+  border-top:2px solid var(--hl-border-strong);border-radius:6px;padding:12px 14px}
+.hl .dfrow{display:flex;height:24px;align-items:center}
+.hl .dfrow .k{width:96px;flex:none;color:var(--hl-text-muted)}
+.hl .dfrow .v{color:var(--hl-text-secondary)}
+.hl .quote{border-left:2px solid var(--hl-signal);padding-left:12px}
+
+/* ---- definition grid (experiment) ---- */
+.hl .dg{border-top:1px solid var(--hl-border-subtle)}
+.hl .dg .r{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--hl-border-subtle)}
+.hl .dg .r .k{width:104px;flex:none;color:var(--hl-text-muted);padding-top:2px}
+.hl .dg .r .v{flex:1;min-width:0}
+.hl .unk{color:var(--hl-text-muted);border-bottom:1px dashed var(--hl-border-strong);
+  display:inline-block;padding-bottom:1px}
+.hl .cv{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px}
+.hl .cv > div{border-radius:10px;padding:12px;min-height:88px}
+.hl .ctrl{border:1px solid var(--hl-border-strong)}
+.hl .vari{border:1.5px dashed var(--hl-ember-stroke)}
+.hl .cv .k{margin-bottom:7px} .hl .vari .k{color:var(--hl-ember)}
+.hl .cv p{margin:0;font-size:13px;line-height:19px;color:var(--hl-text-secondary)}
+
+/* ---- blocked dimensions ---- */
+.hl .dim{padding:12px 16px;border-bottom:1px solid var(--hl-border-subtle)}
+.hl .dim .top{display:flex;align-items:center;gap:12px}
+.hl .dim .trk{flex:1;height:2px;background:var(--hl-border-strong);position:relative}
+.hl .dim .trk::after{content:"";position:absolute;left:0;top:-1px;width:38%;height:4px;
+  border:1px dashed var(--hl-border-strong)}
+.hl .nlo{margin:14px 16px 0;border-left:2px dashed var(--hl-ember-stroke);padding-left:12px}
+
+/* ---- build shell ---- */
+.hl .steps{height:44px;flex:none;display:flex;border-bottom:1px solid var(--hl-border-subtle)}
+.hl .step{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  color:var(--hl-text-muted);position:relative}
+.hl .step.done,.hl .step.now{color:var(--hl-text-primary)}
+.hl .step .sq{width:6px;height:6px;border:1px solid currentColor}
+.hl .step.done .sq{background:currentColor}
+.hl .step.now::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:var(--hl-signal)}
+
+/* ---- hooks ---- */
+.hl .hook{background:var(--hl-surface-1);border:1px solid var(--hl-border-subtle);
+  border-radius:10px;padding:14px;margin:0 16px 12px;box-shadow:var(--shadow)}
+.hl .hook.sel{border-left:2px solid var(--hl-signal)}
+.hl .hook .hd{display:flex;align-items:center;gap:8px;height:20px}
+.hl .hook .hd .ty{margin-left:auto;color:var(--hl-text-muted)}
+.hl .hook .htx{font-size:18px;line-height:25px;font-weight:500;letter-spacing:-.005em;
+  margin:12px 0 0;padding-top:12px;border-top:1px solid var(--hl-border-subtle)}
+.hl .hook .dl{margin-top:12px}
+.hl .hook .dl p{margin:5px 0 0;font-size:13px;line-height:19px;color:var(--hl-text-secondary)}
+.hl .hook .ac{display:flex;align-items:center;gap:10px;margin-top:12px}
+.hl .chip{height:20px;display:flex;align-items:center;padding:0 7px;border-radius:4px;
+  border:1px solid var(--hl-border-subtle);color:var(--hl-text-muted)}
+.hl .chip.sig{border-color:transparent;background:var(--hl-signal-dim);color:var(--hl-signal)}
+.hl .chip.em{border:1px dashed var(--hl-ember-stroke);color:var(--hl-ember)}
+.hl .iconbtn{width:32px;height:32px;border:1px solid var(--hl-border-subtle);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;color:var(--hl-text-muted);
+  font-family:var(--mono);font-size:10px;letter-spacing:.06em}
+
+/* ---- script ---- */
+.hl .seg2{padding-left:12px;margin:0 16px 20px}
+.hl .seg2.hook{border-left:2px solid var(--hl-signal)}
+.hl .seg2.bodyseg{border-left:2px solid var(--hl-border-strong)}
+.hl .seg2.cta{border-left:2px solid var(--hl-signal)}
+.hl .seg2.ost{border-left:2px dashed var(--hl-border-strong)}
+.hl .seg2 .eb{display:flex;align-items:center;margin-bottom:7px}
+.hl .seg2 .eb .t{margin-left:auto;color:var(--hl-text-muted)}
+.hl .seg2 .eb.sig{color:var(--hl-signal)}
+.hl .seg2 p{margin:0;font-size:16px;line-height:26px;color:var(--hl-text-primary)}
+.hl .seg2.ost p{font-family:var(--mono);font-size:14px;line-height:22px;
+  color:var(--hl-text-secondary);letter-spacing:0}
+.hl .supp{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;
+  text-decoration-color:color-mix(in srgb,var(--hl-signal) 60%,transparent)}
+.hl .srctok{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--hl-signal);
+  margin-left:4px;white-space:nowrap}
+
+/* ---- shot list ---- */
+.hl .shot{display:flex;gap:0;padding:16px 16px 16px 0;position:relative;
+  border-bottom:1px solid var(--hl-border-subtle)}
+.hl .shot .ix{width:32px;flex:none;padding-left:8px}
+.hl .shot .ix .n{font-family:var(--mono);font-size:20px;line-height:20px;font-weight:500;
+  font-variant-numeric:tabular-nums}
+.hl .shot .ix .spine{position:absolute;left:15.5px;top:38px;bottom:0;width:1px;
+  background:var(--hl-border-subtle)}
+.hl .shot:last-child .spine{display:none}
+.hl .shot .ct{flex:1;min-width:0}
+.hl .shot .hd{display:flex;align-items:center;gap:8px}
+.hl .shot .hd .tm{margin-left:auto;color:var(--hl-text-muted)}
+.hl .shot .act{margin:6px 0 0;font-size:15px;line-height:21px}
+.hl .shot .sub{margin-top:10px;padding-top:10px;border-top:1px solid var(--hl-border-subtle);
+  display:flex;flex-direction:column;gap:7px}
+.hl .shot .sr{display:flex;gap:8px}
+.hl .shot .sr .k{width:76px;flex:none;color:var(--hl-text-muted);padding-top:2px}
+.hl .shot .sr .v{flex:1;font-size:14px;line-height:20px;color:var(--hl-text-secondary)}
+.hl .shot .sr .v.m{font-family:var(--mono);font-size:13px}
+
+/* ---- loading ---- */
+.hl .phase{height:32px;display:flex;align-items:center;gap:10px;color:var(--hl-text-muted)}
+.hl .phase .sq{width:6px;height:6px;border:1px solid currentColor;flex:none}
+.hl .phase.done{color:var(--hl-text-primary)} .hl .phase.done .sq{background:currentColor}
+.hl .phase.now{color:var(--hl-text-primary)}
+.hl .scan{height:1px;background:var(--hl-border-subtle);position:relative;overflow:hidden;
+  margin:0 0 6px}
+.hl .scan::after{content:"";position:absolute;left:0;top:0;width:24px;height:1px;
+  background:var(--hl-signal);animation:scan 1200ms cubic-bezier(.65,0,.35,1) infinite}
+@keyframes scan{0%{transform:translateX(-24px)}70%{transform:translateX(240px)}
+                100%{transform:translateX(240px)}}
+@media (prefers-reduced-motion:reduce){ .hl .scan::after{animation:none} }
+
+/* ---- error ---- */
+.hl .err{background:var(--hl-surface-1);border:1px solid color-mix(in srgb,var(--hl-fail) 40%,transparent);
+  border-radius:10px;padding:16px;margin:0 16px}
+.hl .err.blocked{border-color:var(--hl-border-strong)}
+.hl .err .hd{display:flex;align-items:center;gap:8px;color:var(--hl-fail)}
+.hl .err.blocked .hd{color:var(--hl-text-muted)}
+.hl .err .gl{width:16px;height:16px;border:1px solid currentColor;display:flex;
+  align-items:center;justify-content:center;font-family:var(--mono);font-size:10px}
+.hl .err p{margin:10px 0 0;font-size:15px;line-height:22px;color:var(--hl-text-primary)}
+.hl .err .ac{display:flex;gap:10px;margin-top:14px}
+
+/* ---- bracket plate ---- */
+.plate-wide{width:100%}
+.bkplate{display:flex;flex-wrap:wrap;gap:28px;background:var(--wall-2);
+  border:1px solid var(--wall-line);border-radius:8px;padding:28px}
+.bkcell{width:210px}
+.bkcell .stage{height:120px;background:#0B0B09;border:1px solid var(--wall-line);
+  border-radius:4px;display:flex;align-items:center;padding:0 26px;margin-bottom:12px}
+.bkcell h4{margin:0 0 5px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--wall-ink)}
+.bkcell p{margin:0;font-size:12px;line-height:1.5;color:var(--wall-dim)}
+.dimline{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--wall-faint);
+  margin-top:7px}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow-w">
+    <span>HookLab</span><span class="dot">/</span><span>HL-014</span>
+    <span class="dot">/</span><span>Design QA · Implementation handoff</span>
+    <span class="dot">/</span><span>390 × 844</span>
+  </div>
+  <h1>Know what to post. <em>The bracket sheet.</em></h1>
+  <p class="lede">Twelve screens at true mobile scale, plus the bracket geometry plate and the
+  four Opportunity Card states. Every frame renders the <b>locked HookLab tokens</b> —
+  Signal Blue for evidence, Ember for hypothesis, warm near-black ground, Instrument Sans for
+  human language and JetBrains Mono for everything the machine owns.</p>
+  <div class="notice"><b>SAMPLE UI CONTENT · FOUNDER DECISIONS LOCKED 2026-09-01.</b><br>
+  Scores, counts, titles, hypotheses, hook text, script copy, source names and dates are
+  placeholders sized to realistic lengths so wrapping, density and truncation can be judged.
+  None of it is server data. This sheet specifies how known server-owned fields render — it
+  does not define product semantics.</div>
+</header>
+
+<style>
+.hl .verdict{height:56px}
+.hl .verdict.vrow{height:44px}
+.hl .verdict.vdet{height:72px;width:auto;margin-right:16px}
+.hl .verdict.vdet .bk{width:14px;margin-right:16px}
+.hl .verdict.vdet .bk-solid{border-left-width:2px;border-top-width:2px;border-bottom-width:2px}
+.hl .bk svg{width:100%;height:100%}
+</style>
+
+<div class="secthead"><span class="n">A</span><h2>The Bracket — geometry plate</h2>
+  <p>3 states · square mitre · never rounds</p></div>
+
+<div class="bkplate">
+  <div class="bkcell hl">
+    <div class="stage">
+      <div class="verdict"><span class="bk bk-solid"></span>
+        <span class="vcol"><span class="lblxs muted">SCORE</span><span class="score score-l">82</span></span>
+      </div>
+    </div>
+    <h4>Solid</h4>
+    <p>Evidence / history-backed. <code>SCORE_ELIGIBLE</code>. Signal Blue.</p>
+    <div class="dimline">W 1.5 · R 10 · H 56 · G 12 · RADIUS 0</div>
+  </div>
+
+  <div class="bkcell hl">
+    <div class="stage">
+      <div class="verdict"><span class="bk"><svg viewBox="0 0 10 56" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M10 0.75 H0.75 V55.25 H10" stroke="#F2A15A" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="butt"/></svg></span>
+        <span class="vcol"><span class="lblxs muted">EXPERIMENT</span><span class="score score-m score-em">TEST</span></span>
+      </div>
+    </div>
+    <h4>Dashed</h4>
+    <p>Hypothesis / experiment. <code>EXPERIMENT_ONLY</code>. Ember. Dash starts at a corner.</p>
+    <div class="dimline">DASH 4 · GAP 4 · SVG PATH, NOT CSS BORDER</div>
+  </div>
+
+  <div class="bkcell hl">
+    <div class="stage">
+      <div class="verdict"><span class="bk"><svg viewBox="0 0 10 56" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M10 0.75 H0.75 V12" stroke="#35342E" stroke-width="1.5"/><path d="M0.75 44 V55.25 H10" stroke="#35342E" stroke-width="1.5"/></svg></span>
+        <span class="vcol"><span class="lblxs muted">NO SCORE</span></span>
+      </div>
+    </div>
+    <h4>Open</h4>
+    <p>The frame cannot close, because the evidence does not. <code>INSUFFICIENT_EVIDENCE</code>. Neutral — never Ember, never red.</p>
+    <div class="dimline">CORNER RUN 20% OF H EACH END</div>
+  </div>
+
+  <div class="bkcell hl">
+    <div class="stage">
+      <div class="verdict vdet"><span class="bk bk-solid"></span>
+        <span class="vcol"><span class="lblxs muted">SCORE</span><span class="score score-xl">82</span></span>
+      </div>
+    </div>
+    <h4>Detail scale</h4>
+    <p>The only size step. Used once per screen, on the Opportunity Detail verdict header.</p>
+    <div class="dimline">W 2 · R 14 · H 72 · G 16</div>
+  </div>
+
+  <div class="bkcell">
+    <h4 style="margin-top:4px">Permitted uses — exhaustive</h4>
+    <p>1. Opportunity Card verdict slot.<br>
+       2. Opportunity Detail verdict header.<br>
+       3. Active nav item (corner ticks only, 6px, no vertical stroke).</p>
+    <div class="dimline">EVERYWHERE ELSE: NO</div>
+    <p style="margin-top:12px">Not on buttons, inputs, chips, sheets, list rows, section
+    headers, empty states, loaders or error blocks. Restraint is what makes it read as a mark.</p>
+  </div>
+</div>
+
+<div class="secthead"><span class="n">B</span><h2>Screens</h2>
+  <p>390 × 844 · dark unless noted</p></div>
+
+<div class="grid">
+
+<!-- ============ 01 TODAY ============ -->
+<figure class="plate">
+  <figcaption class="cap"><span class="idx">01</span><span class="nm">Today's Opportunities</span>
+    <span class="meta">Dark · /today</span></figcaption>
+  <div class="framewrap"><div class="frame hl">
+    <div class="topbar"><span class="ttl">Today</span><span class="rt lblxs">5 OPPORTUNITIES</span></div>
+    <div class="body">
+      <div class="ctx lblxs">TUE 30 AUG · UPDATED 07:02</div>
+
+      <!-- LEAD CARD -->
+      <div class="card">
+        <div class="cardtop">
+          <div class="verdict"><span class="bk bk-solid"></span>
+            <span class="vcol"><span class="lblxs muted">SCORE</span><span class="score score-l">82</span></span>
+          </div>
+          <div class="ttlblk">
+            <div class="otitle">Why your first 3 seconds are losing half your viewers</div>
+            <div class="lbl muted">EDUCATIONAL · TALKING HEAD</div>
+          </div>
+        </div>
+        <div class="hair"></div>
+        <div class="whynow"><div class="k lblxs muted">WHY NOW</div>
+          <p>Your last two explainer posts held 41% longer than your account average, and
+             three accounts in your niche shipped this angle in the past nine days.</p></div>
+        <div class="hair"></div>
+        <div class="metarow lbl">
+          <span class="conf"><span class="segs"><i class="seg f"></i><i class="seg f"></i><i class="seg f"></i></span>HIGH</span>
+          <span class="sep">·</span>
+          <span class="ledger"><i style="width:16px;background:#6BB8F2"></i><i style="width:10px;background:#6BB8F2;opacity:.6"></i><i style="width:13px;background:#A8A296"></i></span>
+          <span>4 SOURCES</span><span class="sep">·</span><span>~25 MIN</span>
+        </div>
+        <div style="margin-top:12px"><div class="btn sm btn-o">Open</div></div>
+      </div>
+
+      <div class="srule lblxs"><span>ALSO WORTH CONSIDERING</span><span class="ln"></span></div>
+
+      <!-- ROW CARD 1 -->
+      <div class="row">
+        <div class="cardtop">
+          <div class="verdict vrow"><span class="bk bk-solid"></span>
+            <span class="vcol"><span class="lblxs muted">SCORE</span><span class="score score-m">74</span></span>
+          </div>
+          <div class="ttlblk">
+            <div class="otitle">The one analytics number you're reading backwards</div>
+            <div class="lbl muted">EDUCATIONAL · SCREEN RECORD</div>
+          </div>
+        </div>
+        <div class="hair"></div>
+        <div class="metarow lbl">
+          <span class="conf"><span class="segs"><i class="seg f"></i><i class="seg f"></i><i class="seg"></i></span>GROWING</span>
+          <span class="sep">·</span><span>3 SOURCES</span>
+          <span class="cta-in lbl">OPEN ›</span>
+        </div>
+      </div>
+
+      <!-- ROW CARD 2 — EARLY -->
+      <div class="row">
+        <div class="cardtop">
+          <div class="verdict vrow"><span class="bk bk-solid"></span>
+            <span class="vcol"><span class="lblxs muted">SCORE</span><span class="score score-m">61</span></span>
+          </div>
+          <div class="ttlblk">
+            <div class="otitle">Answer the comment everyone leaves on your tutorials</div>
+            <div class="lbl muted">COMMUNITY · TALKING HEAD</div>
+          </div>
+        </div>
+        <div class="hair"></div>
+        <div class="metarow lbl">
+          <span class="conf"><span class="segs"><i class="seg f"></i><i class="seg"></i><i class="seg"></i></span>EARLY</span>
+          <span class="sep">·</span><span>2 SOURCES</span>
+          <span class="cta-in lbl">OPEN ›</span>
+        </div>
+      </div>
+
+      <div class="srule test lblxs"><span>WORTH TESTING</span><span class="ln"></span></div>
+
+      <!-- EXPERIMENT ROW -->
+      <div class="row">
+        <div class="cardtop">
+          <div class="verdict vrow"><span class="bk"><svg viewBox="0 0 10 44" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M10 0.75 H0.75 V43.25 H10" stroke="#F2A15A" stroke-width="1.5" stroke-dasharray="4 4"/></svg></span>
+            <span class="vcol"><span class="lblxs muted">EXPERIMENT</span><span class="score score-m score-em">TEST</span></span>
+          </div>
+          <div class="ttlblk">
+            <div class="otitle">Cold open with the result instead of the setup</div>
+            <div class="lbl muted">FORMAT TEST · TALKING HEAD</div>
+          </div>
+        </div>
+        <div class="hair"></div>
+        <div class="metarow lbl">
+          <span class="segs na"><i class="seg"></i><i class="seg"></i><i class="seg"></i></span>
+          <span>NOT AVAILABLE</span>
+          <span class="cta-in em lbl">OPEN ›</span>
+        </div>
+      </div>
+
+      <div class="srule lblxs"><span>NOT ENOUGH EVIDENCE YET</span><span class="ln"></span></div>
+      <div class="row" style="padding:12px 16px">
+        <div class="cardtop">
+          <div class="verdict vrow" style="height:28px;width:52px"><span class="bk"><svg viewBox="0 0 10 28" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M10 0.75 H0.75 V6.4" stroke="#35342E" stroke-width="1.5"/><path d="M0.75 21.6 V27.25 H10" stroke="#35342E" stroke-width="1.5"/></svg></span></div>
+          <div class="ttlblk"><div class="lbl muted">2 OPPORTUNITIES · TAP TO REVIEW</div></div>
+          <span class="lbl muted">›</span>
+        </div>
+      </div>
+    </div>
+    <div class="tabbar">
+      <div class="tab on"><span class="ic"></span><span class="lblxs">TODAY</span></div>
+      <div class="tab"><span class="ic"></span><span class="lblxs">EVIDENCE</span></div>
+      <div class="tab"><span class="ic"></span><span class="lblxs">BUILDS</span></div>
+      <div class="tab"><span class="ic"></span><span class="lblxs">PROFILE</span></div>
+    </div>
+  </div></div>
+  <p class="note"><b>Answers "what should I post?" in the fold.</b> One raised lead card, then
+  hairline-separated rows — not eight equal floating cards. The second opportunity's top edge
+  is visible, so the list reads as a list.</p>
+</figure>
+
+<!-- ============ 02 DETAIL ============ -->
+<figure class="plate">
+  <figcaption class="cap"><span class="idx">02</span><span class="nm">Opportunity Detail</span>
+    <span class="meta">SCORE_ELIGIBLE · HIGH</span></figcaption>
+  <div class="framewrap"><div class="frame hl">
+    <div class="topbar"><span class="chev lbl">‹</span><span class="ttl">Opportunity</span></div>
+    <div class="body">
+      <div style="padding:20px 16px;display:flex;align-items:stretch">
+        <div class="verdict vdet"><span class="bk bk-solid"></span>
+          <span class="vcol"><span class="lblxs muted">SCORE</span><span class="score score-xl">82</span></span>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:16px">
+          <span style="width:1px;align-self:stretch;background:var(--hl-border-subtle)"></span>
+          <span class="vcol" style="gap:8px">
+            <span class="lblxs muted">CONFIDENCE</span>
+            <span class="conf lbl"><span class="segs"><i class="seg f"></i><i class="seg f"></i><i class="seg f"></i></span>HIGH</span>
+          </span>
+        </div>
+      </div>
+      <div style="padding:0 16px 16px">
+        <h2 style="margin:0 0 8px;font-size:24px;line-height:29px;font-weight:600;letter-spacing:-.015em">
+          Why your first 3 seconds are losing half your viewers</h2>
+        <div class="lbl muted">EDUCATIONAL · TALKING HEAD · ~25 MIN</div>
+      </div>
+      <div style="padding:0 16px 18px">
+        <div class="lblxs muted" style="margin-bottom:8px">WHY NOW</div>
+        <p style="margin:0;font-size:15px;line-height:22px;color:var(--hl-text-secondary)">
+          Your last two explainer posts held 41% longer than your account average, and the
+          drop-off on both sat at the same place — the second sentence. Three accounts in your
+          niche shipped this angle in the past nine days and none of them opened with the result.</p>
+      </div>
+      <div class="listrow"><span class="t">Why this?</span>
+        <span class="r lbl">4 SOURCES · 3 CLASSES <span style="margin-left:4px">›</span></span></div>
+      <div style="padding:16px 16px 0">
+        <div class="lblxs muted" style="margin-bottom:12px">SCORE DIMENSIONS — CONDITIONAL</div>
+        <div class="dim" style="padding:0 0 12px;border:0">
+          <div class="top"><span class="lbl" style="width:132px;flex:none">AUDIENCE FIT</span>
+            <span class="trk" style="background:var(--hl-border-strong)"><i style="position:absolute;left:0;top:0;width:78%;height:2px;background:var(--hl-signal);display:block"></i></span>
+            <span class="met muted">78</span></div>
+        </div>
+        <div class="dim" style="padding:0 0 12px;border:0">
+          <div class="top"><span class="lbl" style="width:132px;flex:none">TIMING</span>
+            <span class="trk"><i style="position:absolute;left:0;top:0;width:91%;height:2px;background:var(--hl-signal);display:block"></i></span>
+            <span class="met muted">91</span></div>
+        </div>
+        <div class="dim" style="padding:0;border:0">
+          <div class="top"><span class="lbl" style="width:132px;flex:none">FORMAT MATCH</span>
+            <span class="trk"><i style="position:absolute;left:0;top:0;width:70%;height:2px;background:var(--hl-signal);display:block"></i></span>
+            <span class="met muted">70</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="actionbar"><div class="btn btn-p">Build This Post</div></div>
+  </div></div>
+  <p class="note"><b>Score and confidence sit on opposite ends of one row</b>, split by a 1px
+  rule. Different scale, different face weight, different axis — they can never be read as two
+  comparable numbers.</p>
+</figure>
+
+<!-- ============ 03 WHY THIS ============ -->
+<figure class="plate">
+  <figcaption class="cap"><span class="idx">03</span><span class="nm">Why This?</span>
+    <span class="meta">Claims first · sources second</span></figcaption>
+  <div class="framewrap"><div class="frame hl">
+    <div class="topbar"><span class="ttl">Why this?</span><span class="rt lbl">×</span></div>
+    <div class="body">
+      <div class="ctx lblxs">4 SOURCES · 3 CLASSES · VERIFIED 2026-08-29</div>
+      <div class="claim">
+        <p>Your explainer posts hold attention longer than anything else you make.</p>
+        <div class="toks lblxs"><span class="tok">PERSONAL</span><span class="tok">TT · ACCOUNT DATA</span></div>
+      </div>
+      <div class="claim">
+        <p>Viewers drop at the second sentence, not the first — the hook lands, the setup doesn't.</p>
+        <div class="toks lblxs"><span class="tok">TT · ACCOUNT DATA</span></div>
+      </div>
+      <div class="claim">
+        <p>Opening with the result outperforms opening with the setup on short-form explainers.</p>
+        <div class="toks lblxs"><span class="tok">RESEARCH</span><span class="tok inf">HOOKLAB INFERENCE</span></div>
+      </div>
+      <div class="claim" style="border-bottom:0">
+        <p>Three accounts in your niche published this angle in the past nine days.</p>
+        <div class="toks lblxs"><span class="tok">COMMUNITY SIGNAL</span></div>
+      </div>
+      <div class="listrow" style="border-bottom:0"><span class="t">All sources</span>
+        <span class="r lbl">4 <span style="margin-left:4px">⌄</span></span></div>
+      <div class="grphead lbl"><span class="mk"></span><span>PERSONAL</span><span class="c met">1</span></div>
+      <div class="srow"><div style="flex:1"><div class="nm">Your posting history — 42 posts</div>
+        <div class="mt lblxs">HOOKLAB · 2026-08-29</div></div><span class="lbl muted">›</span></div>
+      <div class="grphead lbl"><span class="mk sig60"></span><span>TIKTOK · ACCOUNT DATA</span><span class="c met">1</span></div>
+      <div class="srow"><div style="flex:1"><div class="nm">Retention curve, last 30 days</div>
+        <div class="mt lblxs">TIKTOK · 2026-08-28</div></div><span class="lbl muted">›</span></div>
+      <div class="grphead lbl"><span class="mk"></span><span>EXTERNAL RESEARCH</span><span class="c met">1</span></div>
+      <div class="srow"><div style="flex:1"><div class="nm">Short-form retention patterns in instructional video</div>
+        <div class="mt lblxs">MEDIA RESEARCH QUARTERLY · 2026-04-12</div></div><span class="lbl muted">›</span></div>
+      <div class="grphead lbl"><span class="mk inf"></span><span>HOOKLAB INFERENCE</span><span class="c met">1</span></div>
+    </div>
+  </div></div>
+  <p class="note"><b>Plain-language claims carry the argument</b>; sources are compact chips
+  beneath them. The full grouped ledger sits one tap down, so the page reads as an argument
+  rather than a bibliography. Inference is marked with a dashed token — never blended into fact.</p>
+</figure>
+
+<!-- ============ 04 CITATION ============ -->
+<figure class="plate">
+  <figcaption class="cap"><span class="idx">04</span><span class="nm">Citation detail</span>
+    <span class="meta">Frozen snapshot</span></figcaption>
+  <div class="framewrap"><div class="frame hl">
+    <div class="topbar"><span class="ttl">Why this?</span><span class="rt lbl">×</span></div>
+    <div class="body" style="opacity:.5">
+      <div class="ctx lblxs">4 SOURCES · 3 CLASSES · VERIFIED 2026-08-29</div>
+      <div class="claim"><p>Opening with the result outperforms opening with the setup.</p></div>
+    </div>
+    <div class="scrim"></div>
+    <div class="sheet">
+      <div class="handle"></div>
+      <div>
+        <div style="font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.01em">
+          Short-form retention patterns in instructional video</div>
+        <div style="margin-top:7px;display:flex;align-items:center;gap:8px">
+          <span style="font-size:13px;color:var(--hl-text-secondary)">Media Research Quarterly</span>
+          <span class="chip lblxs">EXTERNAL RESEARCH</span>
+        </div>
+      </div>
+      <div class="snapshot">
+        <div class="lblxs muted" style="margin-bottom:8px">SNAPSHOT — FROZEN</div>
+        <div class="dfrow lblxs"><span class="k">PUBLISHED</span><span class="v met">2026-04-12</span></div>
+        <div class="dfrow lblxs"><span class="k">RETRIEVED</span><span class="v met">2026-04-14</span></div>
+        <div class="dfrow lblxs"><span class="k">VERIFIED AT</span><span class="v met">2026-04-14 09:31 UTC</span></div>
+        <div class="dfrow lblxs"><span class="k">AGE</span><span class="v met">138 DAYS</span></div>
+        <div class="dfrow lblxs"><span class="k">STATUS</span><span class="v met">VERIFIED</span></div>
+      </div>
+      <div>
+        <div class="lblxs muted" style="margin-bottom:8px">SUPPORTED CLAIM</div>
+        <div class="quote"><p style="margin:0;font-size:15px;line-height:22px">Opening with the
+          result outperforms opening with the setup on short-form explainers.</p></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="btn btn-o">Open source ↗</div>
+        <div class="btn sm btn-g" style="justify-content:center;flex:1">Copy link</div>
+      </div>
+      <p style="margin:0;font-size:13px;line-height:19px;color:var(--hl-text-muted)">
+        This is the snapshot HookLab used when it scored this opportunity.</p>
+    </div>
+  </div></div>
+  <p class="note"><b>Historical metadata has to look frozen.</b> A recessed well with a sealed
+  2px top edge, mono absolute dates, and a status enum. No refresh control, no relative time,
+  no "live" dot — anything implying the record still updates would be a lie about the data.</p>
+</figure>
+
+<!-- ============ 05 EXPERIMENT ============ -->
+<figure class="plate">
+  <figcaption class="cap"><span class="idx">05</span><span class="nm">Experiment only</span>
+    <span class="meta">EXPERIMENT_ONLY · Ember</span></figcaption>
+  <div class="framewrap"><div class="frame hl">
+    <div class="topbar"><span class="chev lbl">‹</span><span class="ttl">Opportunity</span></div>
+    <div class="body">
+      <div style="padding:20px 16px;display:flex;align-items:stretch">
+        <div class="verdict vdet"><span class="bk"><svg viewBox="0 0 14 72" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M14 1 H1 V71 H14" stroke="#F2A15A" stroke-width="2" stroke-dasharray="4 4"/></svg></span>
+          <span class="vcol"><span class="lblxs muted">EXPERIMENT</span><span class="score score-xl score-em">TEST</span></span>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:16px">
+          <span style="width:1px;align-self:stretch;background:var(--hl-border-subtle)"></span>
+          <span class="vcol" style="gap:8px"><span class="lblxs muted">CONFIDENCE</span>
+            <span class="conf lbl muted"><span class="segs na"><i class="seg"></i><i class="seg"></i><i class="seg"></i></span>NOT AVAILABLE</span>
+          </span>
+        </div>
+      </div>
+      <div style="padding:0 16px 14px">
+        <h2 style="margin:0 0 8px;font-size:24px;line-height:29px;font-weight:600;letter-spacing:-.015em">
+          Cold open with the result instead of the setup</h2>
+        <p style="margin:0;font-size:13px;line-height:19px;color:var(--hl-text-secondary)">
+          No score yet — this is a test designed to produce the evidence.</p>
+      </div>
+      <div class="dg">
+        <div class="r"><span class="k lbl">HYPOTHESIS</span>
+          <span class="v" style="font-size:15px;line-height:22px">Leading with the outcome holds
+            viewers past the 3-second mark more often than leading with context.</span></div>
+        <div class="r"><span class="k lbl">VARIABLE</span><span class="v lbl">HOOK STRUCTURE</span></div>
+        <div class="r"><span class="k lbl">METRIC</span><span class="v lbl">3-SECOND RETENTION</span></div>
+        <div class="r"><span class="k lbl">WINDOW</span><span class="v met">14 DAYS</span></div>
+        <div class="r"><span class="k lbl">SAMPLE TARGET</span>
+          <span class="v"><span class="met unk">UNKNOWN</span>
+            <span style="display:block;margin-top:6px;font-size:13px;line-height:19px;color:var(--hl-text-muted)">
+            Not known until the experiment starts.</span></span></div>
+      </div>
+      <div class="cv">
+        <div class="ctrl"><div class="k lblxs muted">CONTROL</div>
+          <p>Your current opening — context first, result at the end of the setup.</p></div>
+        <div class="vari"><div class="k lblxs">VARIANT</div>
+          <p>Result stated in the first line, context follows.</p></div>
+      </div>
+    </div>
+    <div class="actionbar"><div class="btn btn-e">Set up experiment</div></div>
+  </div></div>
+  <p class="note"><b>Intentional, not broken.</b> Full text contrast, no warning glyph, no
+  dimming. Control solid / Variant dashed makes the whole encoding legible in one glance, and
+  <code>UNKNOWN</code> is stated as a fact rather than hidden behind an em-dash or a zero.</p>
+</figure>
+
+<!-- ============ 06 INSUFFICIENT ============ -->
+<figure class="plate">
+  <figcaption class="cap"><span class="idx">06</span><span class="nm">Insufficient evidence</span>
+    <span class="meta">Product state · not an error</span></figcaption>
+  <div class="framewrap"><div class="frame hl">
+    <div class="topbar"><span class="chev lbl">‹</span><span class="ttl">Opportunity</span></div>
+    <div class="body">
+      <div style="padding:20px 16px;display:flex;align-items:stretch">
+        <div class="verdict vdet"><span class="bk"><svg viewBox="0 0 14 72" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M14 1 H1 V15.4" stroke="#35342E" stroke-width="2"/><path d="M1 56.6 V71 H14" stroke="#35342E" stroke-width="2"/></svg></span>
+          <span class="vcol"><span class="lblxs muted">NO SCORE</span></span>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:16px">
+          <span style="width:1px;align-self:stretch;background:var(--hl-border-subtle)"></span>
+          <span class="vcol" style="gap:8px"><span class="lblxs muted">CONFIDENCE</span>
+            <span class="conf lbl muted"><span class="segs na"><i class="seg"></i><i class="seg"></i><i class="seg"></i></span>NOT AVAILABLE</span>
+          </span>
+        </div>
+      </div>
+      <div style="padding:0 16px 16px">
+        <h2 style="margin:0 0 10px;font-size:24px;line-height:29px;font-weight:600;letter-spacing:-.015em">
+          Duet the tool comparison going around your niche</h2>
+        <p style="margin:0 0 8px;font-size:15px;line-height:20px;font-weight:600">
+          We don't have enough evidence to score this yet.</p>
+        <p style="margin:0;font-size:15px;line-height:22px;color:var(--hl-text-secondary)">
+          You haven't posted a duet, so there's no history to compare against.</p>
+      </div>
+      <div class="grphead lbl"><span class="mk miss"></span><span>MISSING EVIDENCE</span></div>
+      <div class="srow"><span class="lblxs muted" style="width:12px;flex:none">⌐</span>
+        <div style="flex:1"><div class="lbl" style="margin-bottom:4px">PERSONAL</div>
+        <div class="nm sec">No duet posts in your history.</div></div></div>
+      <div class="srow"><span class="lblxs muted" style="width:12px;flex:none">⌐</span>
+        <div style="flex:1"><div class="lbl" style="margin-bottom:4px">TIKTOK · ACCOUNT DATA</div>
+        <div class="nm sec">No retention data for collaborative formats.</div></div></div>
+      <div class="grphead lbl" style="margin-top:6px"><span class="mk miss"></span><span>BLOCKED DIMENSIONS</span></div>
+      <div class="dim">
+        <div class="top"><span class="lbl" style="width:132px;flex:none">FORMAT MATCH</span>
+          <span class="trk"></span><span class="lbl muted">BLOCKED</span></div>
+        <p style="margin:7px 0 0;font-size:13px;line-height:19px;color:var(--hl-text-muted)">
+          Needs at least one duet in your history.</p>
+      </div>
+      <div class="dim">
+        <div class="top"><span class="lbl" style="width:132px;flex:none">AUDIENCE FIT</span>
+          <span class="trk"></span><span class="lbl muted">BLOCKED</span></div>
+        <p style="margin:7px 0 0;font-size:13px;line-height:19px;color:var(--hl-text-muted)">
+          Needs collaborative-format retention data.</p>
+      </div>
+      <div class="nlo">
+        <div class="lblxs" style="color:var(--hl-ember);margin-bottom:6px">NEXT LEARNING OPPORTUNITY</div>
+        <p style="margin:0;font-size:15px;line-height:22px;color:var(--hl-text-secondary)">
+          Running one duet as a tracked experiment would unblock both dimensions.</p>
+      </div>
+    </div>
+    <div class="actionbar">
+      <div class="btn btn-n">See what's missing</div>
+    </div>
+  </div></div>
+  <p class="note"><b>No fake score, no fake confidence, no error colour.</b> The open bracket
+  and an empty numeral slot say it structurally; the missing-evidence and blocked-dimension
+  lists say it specifically. There is always a real next action — never a disabled button.</p>
+</figure>
+
+<!-- ============ 07 HOOKS ============ -->
+<figure class="plate">
+  <figcaption class="cap"><span class="idx">07</span><span class="nm">Build This Post — Hooks</span>
+    <span class="meta">Step 01 of 03</span></figcaption>
+  <div class="framewrap"><div class="frame hl">
+    <div class="topbar"><span class="chev lbl">‹</span><span class="ttl">Build</span>
+      <span class="rt met">V2 ⌄</span></div>
+    <div class="steps">
+      <div class="step now"><span class="lbl">01 HOOKS</span></div>
+      <div class="step"><span class="sq"></span><span class="lbl">02 SCRIPT</span></div>
+      <div class="step"><span class="sq"></span><span class="lbl">03 SHOTS</span></div>
+    </div>
+    <div class="body" style="padding-top:16px">
+      <div class="hook sel">
+        <div class="hd"><span class="lbl">VARIANT A</span><span class="chip sig lblxs">SELECTED</span>
+          <span class="ty lbl">QUESTION</span></div>
+        <p class="htx">“What if your first line is costing you half the view?”</p>
+        <div class="dl"><div class="lblxs muted">DELIVERY</div>
+          <p>Direct, quick pause after line one.</p></div>
+        <div class="ac"><span class="iconbtn">COPY</span>
+          <span class="btn sm btn-o" style="flex:none;padding:0 18px">Selected</span></div>
+      </div>
+      <div class="hook">
+        <div class="hd"><span class="lbl">VARIANT B</span><span class="ty lbl">STATEMENT</span></div>
+        <p class="htx">“Half your viewers leave before your second sentence.”</p>
+        <div class="dl"><div class="lblxs muted">DELIVERY</div>
+          <p>Flat, no rise at the end. Let it sit.</p></div>
+        <div class="ac"><span class="iconbtn">COPY</span>
+          <span class="btn sm btn-o" style="flex:none;padding:0 18px">Use</span></div>
+      </div>
+      <div class="hook">
+        <div class="hd"><span class="lbl">VARIANT C</span><span class="ty lbl">DEMONSTRATION</span></div>
+        <p class="htx">“Watch where this retention curve falls off.”</p>
+        <div class="dl"><div class="lblxs muted">DELIVERY</div>
+          <p>Start on the screen recording, speak over it.</p></div>
+        <div class="ac"><span class="iconbtn">COPY</span>
+          <span class="btn sm btn-o" style="flex:none;padding:0 18px">Use</span></div>
+      </div>
+    </div>
+    <div class="actionbar"><span class="btn btn-g">Regenerate</span>
+      <div class="btn" style="flex:none;padding:0 20px;background:var(--hl-signal);color:var(--hl-btn-ink);margin-left:auto">Next: Script ›</div></div>
+  </div></div>
+  <p class="note"><b>Three equal-weight variants — nothing is labelled "Best".</b> A rank the
+  server never sent would be an invented claim. <code>VARIANT A</code> is a name, not a
+  position; selection is user-owned and marked with a left rule plus a chip.</p>
+</figure>
+
+<!-- ============ 08 SCRIPT ============ -->
+<figure class="plate">
+  <figcaption class="cap"><span class="idx">08</span><span class="nm">Script</span>
+    <span class="meta">Read-from-phone measure</span></figcaption>
+  <div class="framewrap"><div class="frame hl">
+    <div class="topbar"><span class="chev lbl">‹</span><span class="ttl">Build</span>
+      <span class="rt met">V2 ⌄</span></div>
+    <div class="steps">
+      <div class="step done"><span class="sq"></span><span class="lbl">01 HOOKS</span></div>
+      <div class="step now"><span class="lbl">02 SCRIPT</span></div>
+      <div class="step"><span class="sq"></span><span class="lbl">03 SHOTS</span></div>
+    </div>
+    <div class="body" style="padding-top:18px">
+      <div class="seg2 hook">
+        <div class="eb sig lblxs"><span>HOOK</span><span class="t met">0:00</span></div>
+        <p>What if your first line is costing you half the view?</p>
+      </div>
+      <div class="seg2 bodyseg">
+        <div class="eb lblxs muted"><span>BODY</span><span class="t met">0:04</span></div>
+        <p>Open your analytics and find the retention curve. Most people look at the number at
+        three seconds and stop there. <span class="supp">The drop almost never happens on the
+        hook — it happens on the sentence right after it.</span><span class="srctok">2 SRC</span>
+        So the fix isn't a better opening line. It's cutting the setup that follows it.</p>
+      </div>
+      <div class="seg2 cta">
+        <div class="eb sig lblxs"><span>CTA</span><span class="t met">0:22</span></div>
+        <p>Go look at your last three posts and tell me where yours falls off.</p>
+      </div>
+      <div class="seg2 ost">
+        <div class="eb lblxs muted"><span>ON-SCREEN TEXT</span></div>
+        <p>retention @ 3s<br>the drop is at sentence two<br>cut the setup</p>
+      </div>
+    </div>
+    <div class="actionbar"><span class="btn btn-g">Regenerate</span>
+      <div class="btn" style="flex:none;padding:0 20px;background:var(--hl-signal);color:var(--hl-btn-ink);margin-left:auto">Next: Shots ›</div></div>
+  </div></div>
+  <p class="note"><b>16/26 body — sized to read off a phone while filming.</b> Role rules encode
+  segment type; on-screen text is set in mono because it is literal overlay copy. The dotted
+  underline plus a <code>2 SRC</code> token is the whole "supported by sources" affordance —
+  both cues survive greyscale, and it is a real button for keyboard users.</p>
+</figure>
+
+<!-- ============ 09 SHOT LIST ============ -->
+<figure class="plate">
+  <figcaption class="cap"><span class="idx">09</span><span class="nm">Shot List</span>
+    <span class="meta">Operational · spine ordering</span></figcaption>
+  <div class="framewrap"><div class="frame hl">
+    <div class="topbar"><span class="chev lbl">‹</span><span class="ttl">Build</span>
+      <span class="rt met">V2 ⌄</span></div>
+    <div class="steps">
+      <div class="step done"><span class="sq"></span><span class="lbl">01 HOOKS</span></div>
+      <div class="step done"><span class="sq"></span><span class="lbl">02 SCRIPT</span></div>
+      <div class="step now"><span class="lbl">03 SHOTS</span></div>
+    </div>
+    <div class="body">
+      <div class="shot"><div class="ix"><span class="n">01</span><span class="spine"></span></div>
+        <div class="ct"><div class="hd"><span class="lbl">TALKING HEAD</span><span class="tm met">0:00–0:04</span></div>
+          <p class="act">Straight to camera, no intro.</p>
+          <div class="sub">
+            <div class="sr"><span class="k lblxs">VOICEOVER</span><span class="v">“What if your first line is costing you half the view?”</span></div>
+            <div class="sr"><span class="k lblxs">ON-SCREEN</span><span class="v m">retention @ 3s</span></div>
+          </div></div></div>
+      <div class="shot"><div class="ix"><span class="n">02</span><span class="spine"></span></div>
+        <div class="ct"><div class="hd"><span class="lbl">SCREEN RECORDING</span><span class="tm met">0:04–0:14</span></div>
+          <p class="act">Open the analytics dashboard, scroll to the retention curve.</p>
+          <div class="sub">
+            <div class="sr"><span class="k lblxs">VOICEOVER</span><span class="v">“The drop almost never happens on the hook.”</span></div>
+            <div class="sr"><span class="k lblxs">ON-SCREEN</span><span class="v m">the drop is at sentence two</span></div>
+          </div></div></div>
+      <div class="shot"><div class="ix"><span class="n">03</span><span class="spine"></span></div>
+        <div class="ct"><div class="hd"><span class="lbl">TALKING HEAD</span><span class="tm met">0:14–0:22</span></div>
+          <p class="act">Back to camera. Deliver the fix.</p>
+          <div class="sub">
+            <div class="sr"><span class="k lblxs">VOICEOVER</span><span class="v">“It's not a better opening line. It's cutting the setup.”</span></div>
+            <div class="sr"><span class="k lblxs">ON-SCREEN</span><span class="v m">cut the setup</span></div>
+          </div></div></div>
+      <div class="shot"><div class="ix"><span class="n">04</span></div>
+        <div class="ct"><div class="hd"><span class="lbl">TALKING HEAD</span><span class="tm met">0:22–0:26</span></div>
+          <p class="act">Close on the ask.</p></div></div>
+    </div>
+    <div class="actionbar"><span class="btn btn-g">Regenerate</span>
+      <div class="btn" style="flex:none;padding:0 20px;background:var(--hl-signal);color:var(--hl-btn-ink);margin-left:auto">Copy all</div></div>
+  </div></div>
+  <p class="note"><b>A 1px spine between index numerals</b> does the ordering work that a
+  numbered list of cards would need chrome for. Order, shot type, action, voiceover and
+  on-screen text each occupy a fixed position, so a creator reads down the same columns
+  every time.</p>
+</figure>
+
+<!-- ============ 10 LOADING ============ -->
+<figure class="plate">
+  <figcaption class="cap"><span class="idx">10</span><span class="nm">Build loading</span>
+    <span class="meta">Real phases · no fake %</span></figcaption>
+  <div class="framewrap"><div class="frame hl">
+    <div class="topbar"><span class="chev lbl">‹</span><span class="ttl">Build</span></div>
+    <div class="steps">
+      <div class="step now"><span class="lbl">01 HOOKS</span></div>
+      <div class="step"><span class="sq"></span><span class="lbl">02 SCRIPT</span></div>
+      <div class="step"><span class="sq"></span><span class="lbl">03 SHOTS</span></div>
+    </div>
+    <div class="body" style="justify-content:center;padding:0 16px 80px">
+      <div style="display:flex;justify-content:center;margin-bottom:40px">
+        <div class="verdict vdet" style="width:auto"><span class="bk bk-solid"></span>
+          <span class="vcol" style="justify-content:center"><span class="lblxs muted">HOOKLAB</span></span></div>
+      </div>
+      <div class="lbl" style="margin-bottom:20px">BUILDING THIS POST</div>
+      <div class="phase now lbl"><span class="sq" style="border:0;background:transparent"></span>BUILDING</div>
+      <div class="scan" style="margin:2px 0 8px 16px"></div>
+      <div class="lblxs muted" style="margin-top:24px">STILL WORKING</div>
+      <div style="margin-top:40px;padding-top:16px;border-top:1px solid var(--hl-border-subtle)">
+        <div class="lblxs muted" style="margin-bottom:12px">ONLY IF THE SERVER ALREADY STREAMS PHASES</div>
+        <div class="phase done lbl" style="opacity:.55"><span class="sq"></span>ANALYZING EVIDENCE</div>
+        <div class="phase now lbl" style="opacity:.55"><span class="sq" style="border:0;background:transparent"></span>BUILDING HOOKS</div>
+        <div class="phase lbl" style="opacity:.55"><span class="sq"></span>WRITING SCRIPT</div>
+        <div class="phase lbl" style="opacity:.55"><span class="sq"></span>PLANNING SHOTS</div>
+      </div>
+    </div>
+  </div></div>
+  <p class="note"><b>One row, one true claim.</b> Founder decision Q5: no streaming gets added
+  for design's sake, so the single <code>BUILDING</code> state ships unless the endpoint
+  already emits real phase events — the greyed block below the rule is that second case, not
+  the default. A phase list driven by a timer would be the one place this UI asserts
+  something it doesn't know. The scan reads as reading, not as a sparkle; under reduced
+  motion it stops, and nothing is lost because the status is stated in text.</p>
+</figure>
+
+<!-- ============ 11 FAILURE ============ -->
+<figure class="plate">
+  <figcaption class="cap"><span class="idx">11</span><span class="nm">Failure states</span>
+    <span class="meta">Failed vs blocked</span></figcaption>
+  <div class="framewrap"><div class="frame hl">
+    <div class="topbar"><span class="chev lbl">‹</span><span class="ttl">Build</span>
+      <span class="rt met">V1 ⌄</span></div>
+    <div class="steps">
+      <div class="step done"><span class="sq"></span><span class="lbl">01 HOOKS</span></div>
+      <div class="step now"><span class="lbl">02 SCRIPT</span></div>
+      <div class="step"><span class="sq"></span><span class="lbl">03 SHOTS</span></div>
+    </div>
+    <div class="body" style="padding-top:16px;gap:16px">
+      <div class="err">
+        <div class="hd"><span class="gl">!</span><span class="lbl">STEP FAILED</span></div>
+        <p>Hooks are ready. The script didn't generate.</p>
+        <div class="ac"><span class="btn sm btn-p" style="flex:none;padding:0 18px">Retry script</span>
+          <span class="btn sm btn-g">Back</span></div>
+        <div class="lblxs muted" style="margin-top:12px">REF 8F2C-41A9</div>
+      </div>
+
+      <div style="padding:0 16px"><div class="lblxs muted">OTHER FAILURE STATES</div></div>
+      <div class="err">
+        <div class="hd"><span class="gl">!</span><span class="lbl">UNSUPPORTED VARIABLE</span></div>
+        <p>HookLab can't run an experiment on this variable yet.</p>
+        <div class="lbl muted" style="margin-top:8px">POSTING TIME</div>
+        <div class="ac"><span class="btn sm btn-n" style="flex:none;padding:0 18px">Back to opportunity</span></div>
+      </div>
+
+      <div class="err blocked">
+        <div class="hd"><span class="gl">!</span><span class="lbl">BLOCKED</span></div>
+        <p>This opportunity doesn't have enough evidence to build from.</p>
+        <div class="ac"><span class="btn sm btn-n" style="flex:none;padding:0 18px">See what's missing</span></div>
+      </div>
+    </div>
+  </div></div>
+  <p class="note"><b>Partial failure never discards finished work</b> — hooks stay complete in
+  the step header and on disk. <code>UNSUPPORTED VARIABLE</code> offers no retry, because
+  retrying would deterministically fail. <code>BLOCKED</code> renders in neutral chrome:
+  it is a product state, and putting it in red would misreport the state model.</p>
+</figure>
+
+<!-- ============ 12 LIGHT ============ -->
+<figure class="plate">
+  <figcaption class="cap"><span class="idx">12</span><span class="nm">Today — light mode</span>
+    <span class="meta">Re-derived, not inverted</span></figcaption>
+  <div class="framewrap"><div class="frame hl" data-theme="light">
+    <div class="topbar"><span class="ttl">Today</span><span class="rt lblxs">5 OPPORTUNITIES</span></div>
+    <div class="body">
+      <div class="ctx lblxs">TUE 30 AUG · UPDATED 07:02</div>
+      <div class="card">
+        <div class="cardtop">
+          <div class="verdict"><span class="bk" style="border-left:1.5px solid #2E86C4;border-top:1.5px solid #2E86C4;border-bottom:1.5px solid #2E86C4"></span>
+            <span class="vcol"><span class="lblxs muted">SCORE</span><span class="score score-l">82</span></span>
+          </div>
+          <div class="ttlblk">
+            <div class="otitle">Why your first 3 seconds are losing half your viewers</div>
+            <div class="lbl muted">EDUCATIONAL · TALKING HEAD</div>
+          </div>
+        </div>
+        <div class="hair"></div>
+        <div class="whynow"><div class="k lblxs muted">WHY NOW</div>
+          <p>Your last two explainer posts held 41% longer than your account average, and
+             three accounts in your niche shipped this angle in the past nine days.</p></div>
+        <div class="hair"></div>
+        <div class="metarow lbl">
+          <span class="conf"><span class="segs"><i class="seg f"></i><i class="seg f"></i><i class="seg f"></i></span>HIGH</span>
+          <span class="sep">·</span><span>4 SOURCES</span><span class="sep">·</span><span>~25 MIN</span>
+        </div>
+        <div style="margin-top:12px"><div class="btn sm btn-p">Open</div></div>
+      </div>
+
+      <div class="srule lblxs"><span>ALSO WORTH CONSIDERING</span><span class="ln"></span></div>
+      <div class="row">
+        <div class="cardtop">
+          <div class="verdict vrow"><span class="bk" style="border-left:1.5px solid #2E86C4;border-top:1.5px solid #2E86C4;border-bottom:1.5px solid #2E86C4"></span>
+            <span class="vcol"><span class="lblxs muted">SCORE</span><span class="score score-m">74</span></span>
+          </div>
+          <div class="ttlblk">
+            <div class="otitle">The one analytics number you're reading backwards</div>
+            <div class="lbl muted">EDUCATIONAL · SCREEN RECORD</div>
+          </div>
+        </div>
+        <div class="hair"></div>
+        <div class="metarow lbl">
+          <span class="conf"><span class="segs"><i class="seg f"></i><i class="seg f"></i><i class="seg"></i></span>GROWING</span>
+          <span class="sep">·</span><span>3 SOURCES</span><span class="cta-in lbl">OPEN ›</span>
+        </div>
+      </div>
+
+      <div class="srule test lblxs"><span>WORTH TESTING</span><span class="ln"></span></div>
+      <div class="row">
+        <div class="cardtop">
+          <div class="verdict vrow"><span class="bk"><svg viewBox="0 0 10 44" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M10 0.75 H0.75 V43.25 H10" stroke="#C77A2E" stroke-width="1.5" stroke-dasharray="4 4"/></svg></span>
+            <span class="vcol"><span class="lblxs muted">EXPERIMENT</span><span class="score score-m score-em">TEST</span></span>
+          </div>
+          <div class="ttlblk">
+            <div class="otitle">Cold open with the result instead of the setup</div>
+            <div class="lbl muted">FORMAT TEST · TALKING HEAD</div>
+          </div>
+        </div>
+        <div class="hair"></div>
+        <div class="metarow lbl">
+          <span class="segs na"><i class="seg"></i><i class="seg"></i><i class="seg"></i></span>
+          <span>NOT AVAILABLE</span><span class="cta-in em lbl">OPEN ›</span>
+        </div>
+      </div>
+
+      <div class="srule lblxs"><span>NOT ENOUGH EVIDENCE YET</span><span class="ln"></span></div>
+      <div class="row" style="padding:12px 16px">
+        <div class="cardtop">
+          <div class="verdict vrow" style="height:28px;width:52px"><span class="bk"><svg viewBox="0 0 10 28" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M10 0.75 H0.75 V6.4" stroke="#CFC9BC" stroke-width="1.5"/><path d="M0.75 21.6 V27.25 H10" stroke="#CFC9BC" stroke-width="1.5"/></svg></span></div>
+          <div class="ttlblk"><div class="lbl muted">2 OPPORTUNITIES · TAP TO REVIEW</div></div>
+          <span class="lbl muted">›</span>
+        </div>
+      </div>
+    </div>
+    <div class="tabbar">
+      <div class="tab on"><span class="ic"></span><span class="lblxs">TODAY</span></div>
+      <div class="tab"><span class="ic"></span><span class="lblxs">EVIDENCE</span></div>
+      <div class="tab"><span class="ic"></span><span class="lblxs">BUILDS</span></div>
+      <div class="tab"><span class="ic"></span><span class="lblxs">PROFILE</span></div>
+    </div>
+  </div></div>
+  <p class="note"><b>The accents move darker, not lighter.</b> Signal Blue becomes
+  <code>#2E86C4</code> for strokes and <code>#1E6FA8</code> for text; Ember becomes
+  <code>#C77A2E</code> / <code>#A85B18</code>. A 1.5px <code>#6BB8F2</code> bracket would
+  disappear on white and the same hue as button text sits near 1.9:1 — the brand colour is
+  the hue, not the hex.</p>
+</figure>
+
+</div>
+
+<div class="secthead"><span class="n">C</span><h2>Opportunity Card — four states, side by side</h2>
+  <p>Distinguishable without colour</p></div>
+
+<div class="grid">
+  <figure class="plate" style="width:calc(390px * var(--s))">
+    <figcaption class="cap"><span class="idx">A</span><span class="nm">SCORE_ELIGIBLE / HIGH</span></figcaption>
+    <div style="width:calc(390px * var(--s));height:calc(232px * var(--s))">
+      <div class="frame hl" style="height:232px;padding-top:16px">
+        <div class="card" style="margin:0 16px">
+          <div class="cardtop">
+            <div class="verdict"><span class="bk bk-solid"></span>
+              <span class="vcol"><span class="lblxs muted">SCORE</span><span class="score score-l">82</span></span></div>
+            <div class="ttlblk"><div class="otitle">Why your first 3 seconds are losing half your viewers</div>
+              <div class="lbl muted">EDUCATIONAL · TALKING HEAD</div></div>
+          </div>
+          <div class="hair"></div>
+          <div class="whynow"><div class="k lblxs muted">WHY NOW</div>
+            <p>Your last two explainer posts held 41% longer than your account average.</p></div>
+          <div class="hair"></div>
+          <div class="metarow lbl">
+            <span class="conf"><span class="segs"><i class="seg f"></i><i class="seg f"></i><i class="seg f"></i></span>HIGH</span>
+            <span class="sep">·</span><span>4 SOURCES</span><span class="sep">·</span><span>~25 MIN</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Solid bracket · numeral present · three filled segments.</p>
+  </figure>
+
+  <figure class="plate" style="width:calc(390px * var(--s))">
+    <figcaption class="cap"><span class="idx">B</span><span class="nm">SCORE_ELIGIBLE / EARLY</span></figcaption>
+    <div style="width:calc(390px * var(--s));height:calc(232px * var(--s))">
+      <div class="frame hl" style="height:232px;padding-top:16px">
+        <div class="card" style="margin:0 16px">
+          <div class="cardtop">
+            <div class="verdict"><span class="bk bk-solid"></span>
+              <span class="vcol"><span class="lblxs muted">SCORE</span><span class="score score-l">61</span></span></div>
+            <div class="ttlblk"><div class="otitle">Answer the comment everyone leaves on your tutorials</div>
+              <div class="lbl muted">COMMUNITY · TALKING HEAD</div></div>
+          </div>
+          <div class="hair"></div>
+          <div class="whynow"><div class="k lblxs muted">WHY NOW</div>
+            <p>The same question appears on both of your last two tutorials.</p></div>
+          <div class="lblxs muted" style="margin-top:10px">EARLY CONFIDENCE — BASED ON 2 OF YOUR POSTS</div>
+          <div class="hair"></div>
+          <div class="metarow lbl">
+            <span class="conf"><span class="segs"><i class="seg f"></i><i class="seg"></i><i class="seg"></i></span>EARLY</span>
+            <span class="sep">·</span><span>2 SOURCES</span><span class="sep">·</span><span>~15 MIN</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Identical bracket to A — the score <em>is</em> eligible, only its stability
+    is early. Confidence changes; the verdict geometry does not.</p>
+  </figure>
+
+  <figure class="plate" style="width:calc(390px * var(--s))">
+    <figcaption class="cap"><span class="idx">C</span><span class="nm">EXPERIMENT_ONLY</span></figcaption>
+    <div style="width:calc(390px * var(--s));height:calc(232px * var(--s))">
+      <div class="frame hl" style="height:232px;padding-top:16px">
+        <div class="card" style="margin:0 16px">
+          <div class="cardtop">
+            <div class="verdict"><span class="bk"><svg viewBox="0 0 10 56" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M10 0.75 H0.75 V55.25 H10" stroke="#F2A15A" stroke-width="1.5" stroke-dasharray="4 4"/></svg></span>
+              <span class="vcol"><span class="lblxs muted">EXPERIMENT</span><span class="score score-m score-em">TEST</span></span></div>
+            <div class="ttlblk"><div class="otitle">Cold open with the result instead of the setup</div>
+              <div class="lbl muted">FORMAT TEST · TALKING HEAD</div></div>
+          </div>
+          <div class="hair"></div>
+          <div class="whynow"><div class="k lblxs muted">HYPOTHESIS</div>
+            <p>Leading with the outcome holds viewers past 3 seconds more often than leading with context.</p></div>
+          <div class="hair"></div>
+          <div class="metarow lbl">
+            <span class="segs na"><i class="seg"></i><i class="seg"></i><i class="seg"></i></span>
+            <span>NOT AVAILABLE</span><span class="sep">·</span><span>~20 MIN</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Dashed bracket · <code>TEST</code> in the numeral position · eyebrow reads
+    <code>HYPOTHESIS</code>. Full contrast — this is a real recommendation, not a warning.</p>
+  </figure>
+
+  <figure class="plate" style="width:calc(390px * var(--s))">
+    <figcaption class="cap"><span class="idx">D</span><span class="nm">INSUFFICIENT_EVIDENCE</span></figcaption>
+    <div style="width:calc(390px * var(--s));height:calc(232px * var(--s))">
+      <div class="frame hl" style="height:232px;padding-top:16px">
+        <div class="card" style="margin:0 16px">
+          <div class="cardtop">
+            <div class="verdict"><span class="bk"><svg viewBox="0 0 10 56" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M10 0.75 H0.75 V12" stroke="#35342E" stroke-width="1.5"/><path d="M0.75 44 V55.25 H10" stroke="#35342E" stroke-width="1.5"/></svg></span>
+              <span class="vcol"><span class="lblxs muted">NO SCORE</span></span></div>
+            <div class="ttlblk"><div class="otitle">Duet the tool comparison going around your niche</div>
+              <div class="lbl muted">COMMUNITY · DUET</div></div>
+          </div>
+          <div class="hair"></div>
+          <div class="whynow"><div class="k lblxs muted">MISSING</div>
+            <p>You haven't posted a duet, so there's no history to compare against.</p></div>
+          <div class="hair"></div>
+          <div class="metarow lbl">
+            <span class="segs na"><i class="seg"></i><i class="seg"></i><i class="seg"></i></span>
+            <span>NOT AVAILABLE</span><span class="sep">·</span><span>1 OF 4 CLASSES</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Open bracket · numeral slot deliberately empty · neutral throughout. No
+    <code>—</code>, no <code>0</code>, no dimmed title. Nothing here is broken.</p>
+  </figure>
+</div>
+
+<div class="secthead"><span class="n">D</span><h2>Greyscale test</h2>
+  <p>The states must survive without hue</p></div>
+<div class="bkplate" style="filter:grayscale(1)">
+  <div class="bkcell hl"><div class="stage">
+    <div class="verdict"><span class="bk bk-solid"></span>
+      <span class="vcol"><span class="lblxs muted">SCORE</span><span class="score score-l">82</span></span></div></div>
+    <h4>Solid — closed frame</h4></div>
+  <div class="bkcell hl"><div class="stage">
+    <div class="verdict"><span class="bk"><svg viewBox="0 0 10 56" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M10 0.75 H0.75 V55.25 H10" stroke="#F2A15A" stroke-width="1.5" stroke-dasharray="4 4"/></svg></span>
+      <span class="vcol"><span class="lblxs muted">EXPERIMENT</span><span class="score score-m score-em">TEST</span></span></div></div>
+    <h4>Dashed — broken line</h4></div>
+  <div class="bkcell hl"><div class="stage">
+    <div class="verdict"><span class="bk"><svg viewBox="0 0 10 56" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M10 0.75 H0.75 V12" stroke="#35342E" stroke-width="1.5"/><path d="M0.75 44 V55.25 H10" stroke="#35342E" stroke-width="1.5"/></svg></span>
+      <span class="vcol"><span class="lblxs muted">NO SCORE</span></span></div></div>
+    <h4>Open — unclosed frame</h4></div>
+  <div class="bkcell"><h4 style="margin-top:4px">Why this matters</h4>
+    <p>Every state is legible with the colour removed: the bracket's geometry, the presence or
+    absence of a numeral, and the mono state word each carry it independently. Colour is the
+    third cue, never the only one.</p></div>
+</div>
+
+<footer style="margin-top:72px;padding-top:24px;border-top:1px solid var(--wall-line);
+  font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--wall-faint);display:flex;gap:16px;flex-wrap:wrap">
+  <span>HookLab · HL-014</span><span>·</span><span>Design authority handoff</span>
+  <span>·</span><span>Sample UI content — not server data</span>
+  <span>·</span><span>Founder decisions Q1–Q10 locked</span>
+  <span>·</span><span>Full spec: HOOKLAB_HL014_DESIGN_HANDOFF.md</span>
+</footer>
+
+</div>
